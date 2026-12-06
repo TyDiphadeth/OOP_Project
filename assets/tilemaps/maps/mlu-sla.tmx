@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="32" tileheight="32" infinite="0" nextlayerid="14" nextobjectid="85">
+ <tileset firstgid="1" source="../tilesets/tiles.tsx"/>
+ <tileset firstgid="157" source="../tilesets/tree.tsx"/>
+ <tileset firstgid="172" source="../tilesets/ricw.tsx"/>
+ <tileset firstgid="412" source="../tilesets/fence.tsx"/>
+ <tileset firstgid="664" source="../tilesets/sruff.tsx"/>
+ <group id="4" name="ground">
+  <layer id="1" name="ground" width="30" height="20">
+   <data encoding="base64" compression="zlib">
+   eJztw0ENAAAMA6FzXfszsSckrJqqqm8P42MW+A==
+  </data>
+  </layer>
+  <layer id="2" name="road" width="30" height="20">
+   <data encoding="base64" compression="zlib">
+   eJzd0lEKACAIA1DP4P0P279QLZ1aDfwJ2otKRUTNMDPrtutMe9ebYaN9TPu0h2F790fsjDMjHVlvVPE3Vn3IRNNhem1mOswb7Jf87vv/1UfOUZUu19oD+vkORw==
+  </data>
+  </layer>
+  <group id="7" name="pond">
+   <layer id="8" name="pond-tile" width="30" height="20">
+    <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUDFUgNALtHQi7g5Dspqcb5IBYHov9tAaiUExv+0XRMDb76WEvvfyPy150+5HdQA970d1ArfAnxV5q2k2qvdjsJsd+ALgjCws=
+  </data>
+   </layer>
+  </group>
+  <layer id="3" name="grass" width="30" height="20">
+   <data encoding="base64" compression="zlib">
+   eJy1ldEKgCAMRf3d6qG3COqtgvrrDBqNod3N6YXBIOfZrmIhfNpirDHGUE8LyyeW9zGGRuyHebx5F+MS388GbMRswdYya7KtzBrsUqaXPbN8yq7CbC5ip/TMuQfbrLm9iC3n3hNxsDVaf5Efku3dj/Tnn5VtvUvcv1wPGnbpXaIe/tjyXdXWatlo9hwf1Wr56L4jfmkP2rNH/ns8oPkRn0L24eFbankf8v0pVersLW+fR1bf+H/jBg6RS8o=
+  </data>
+  </layer>
+ </group>
+ <group id="9" name="fence">
+  <layer id="11" name="f2" width="30" height="20">
+   <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUjALKwAJGBoaFjPS3dyvQzm0DYC8yGPU7/e0dDH4fSDAa7kMDAADengrB
+  </data>
+  </layer>
+  <layer id="10" name="f1" width="30" height="20">
+   <data encoding="base64" compression="zlib">
+   eJxjYBgFo4D6wItpYOyNB9prMkB2ezKN+pveIB5q76jf6Q9Gut9Hw53+YKD9Tqq/AduZCHk=
+  </data>
+  </layer>
+ </group>
+ <group id="12" name="ran-stuff">
+  <objectgroup id="13" name="stuff">
+   <object id="55" gid="665" x="10.6667" y="597.333" width="64" height="64"/>
+   <object id="56" gid="665" x="6.66667" y="489.333" width="64" height="64"/>
+   <object id="57" gid="665" x="125.333" y="637.333" width="64" height="64"/>
+   <object id="58" gid="665" x="220" y="657.333" width="64" height="64"/>
+   <object id="59" gid="665" x="282.667" y="614.667" width="64" height="64"/>
+   <object id="60" gid="665" x="314.667" y="682.667" width="64" height="64"/>
+   <object id="61" gid="665" x="128" y="568" width="64" height="64"/>
+   <object id="62" gid="666" x="718.667" y="471.667" width="16" height="9"/>
+   <object id="63" gid="666" x="130.667" y="45" width="16" height="9"/>
+   <object id="64" gid="666" x="16" y="70.3333" width="16" height="9"/>
+   <object id="65" gid="666" x="722.667" y="43.6667" width="16" height="9"/>
+   <object id="66" gid="666" x="809.333" y="213" width="16" height="9"/>
+   <object id="67" gid="667" x="885" y="416" width="30" height="23"/>
+   <object id="68" gid="667" x="917" y="493.333" width="30" height="23"/>
+   <object id="69" gid="667" x="429" y="221.333" width="30" height="23"/>
+   <object id="70" gid="664" x="935" y="34.3333" width="26" height="18"/>
+   <object id="71" gid="664" x="935" y="53" width="26" height="18"/>
+   <object id="72" gid="666" x="589.333" y="22.3333" width="16" height="9"/>
+   <object id="73" gid="664" x="549.667" y="31.6667" width="26" height="18"/>
+   <object id="74" gid="664" x="612.333" y="87.6667" width="26" height="18"/>
+   <object id="75" gid="669" x="639.667" y="80.3333" width="14" height="13"/>
+   <object id="76" gid="669" x="654.333" y="80.3333" width="14" height="13"/>
+   <object id="77" gid="669" x="654.333" y="85.6667" width="14" height="13"/>
+   <object id="78" gid="669" x="643.667" y="84.3333" width="14" height="13"/>
+   <object id="79" gid="669" x="641" y="83" width="14" height="13"/>
+   <object id="80" gid="669" x="647.667" y="92.3333" width="14" height="13"/>
+   <object id="81" gid="669" x="651.667" y="88.3333" width="14" height="13"/>
+   <object id="82" gid="669" x="635.667" y="81.6667" width="14" height="13"/>
+   <object id="83" gid="669" x="645" y="108.333" width="14" height="13"/>
+   <object id="84" gid="666" x="537.333" y="113" width="16" height="9"/>
+  </objectgroup>
+ </group>
+ <group id="5" name="tree-obj">
+  <objectgroup id="6" name="tree">
+   <object id="9" gid="163" x="739.768" y="398.101" width="142.235" height="53" rotation="253.378"/>
+   <object id="27" gid="163" x="667.268" y="105.601" width="142.235" height="53" rotation="253.378"/>
+   <object id="49" gid="163" x="605.268" y="105.601" width="142.235" height="53" rotation="253.378"/>
+   <object id="29" gid="163" x="514.268" y="251.601" width="142.235" height="53" rotation="253.378"/>
+   <object id="31" gid="163" x="357.268" y="129.601" width="142.235" height="53" rotation="253.378"/>
+   <object id="46" gid="163" x="295.268" y="129.601" width="142.235" height="53" rotation="253.378"/>
+   <object id="11" gid="163" x="942.768" y="523.101" width="142.235" height="53" rotation="253.378"/>
+   <object id="14" gid="163" x="1025.32" y="166.398" width="142.235" height="584.011" rotation="253.378"/>
+   <object id="33" gid="163" x="501.359" y="-105.676" width="142.235" height="584.011" rotation="164.323"/>
+   <object id="54" gid="163" x="439.359" y="-105.676" width="142.235" height="584.011" rotation="164.323"/>
+   <object id="38" gid="163" x="501.359" y="-105.676" width="142.235" height="584.011" rotation="164.323"/>
+   <object id="53" gid="163" x="439.359" y="-105.676" width="142.235" height="584.011" rotation="164.323"/>
+   <object id="15" gid="163" x="1045.66" y="-106.661" width="142.235" height="584.011" rotation="193.485"/>
+   <object id="12" gid="163" x="932.768" y="323.101" width="142.235" height="53" rotation="253.378"/>
+   <object id="16" gid="160" x="651" y="308" width="96" height="100"/>
+   <object id="28" gid="160" x="578.5" y="15.5" width="96" height="100"/>
+   <object id="52" gid="160" x="516.5" y="15.5" width="96" height="100"/>
+   <object id="30" gid="160" x="425.5" y="161.5" width="96" height="100"/>
+   <object id="32" gid="160" x="268.5" y="39.5" width="96" height="100"/>
+   <object id="51" gid="160" x="206.5" y="39.5" width="96" height="100"/>
+   <object id="17" gid="160" x="842" y="232" width="96" height="100"/>
+   <object id="18" gid="160" x="852" y="433" width="96" height="100"/>
+   <object id="21" gid="164" x="833" y="54" width="194" height="256"/>
+   <object id="22" gid="165" x="858" y="102" width="164" height="200"/>
+   <object id="23" gid="165" x="796" y="190" width="164" height="200"/>
+   <object id="24" gid="164" x="805" y="302" width="194" height="256"/>
+   <object id="25" gid="164" x="615" y="382" width="194" height="256"/>
+   <object id="26" gid="164" x="821" y="502" width="194" height="256"/>
+   <object id="34" gid="164" x="545" y="80" width="194" height="256"/>
+   <object id="50" gid="164" x="483" y="80" width="194" height="256"/>
+   <object id="35" gid="164" x="232" y="108" width="194" height="256"/>
+   <object id="48" gid="164" x="170" y="108" width="194" height="256"/>
+   <object id="36" gid="165" x="407.333" y="122.667" width="164" height="200"/>
+   <object id="47" gid="165" x="345.333" y="122.667" width="164" height="200"/>
+   <object id="37" gid="164" x="393.667" y="236" width="194" height="256"/>
+   <object id="45" gid="164" x="331.667" y="236" width="194" height="256"/>
+   <object id="41" gid="160" x="751.339" y="291.43" width="96" height="189.696" rotation="77.5384"/>
+   <object id="42" gid="157" x="740" y="370" width="128" height="188"/>
+   <object id="43" gid="157" x="752" y="368.667" width="128" height="188"/>
+   <object id="44" gid="157" x="760" y="367.333" width="128" height="188"/>
+  </objectgroup>
+ </group>
+</map>

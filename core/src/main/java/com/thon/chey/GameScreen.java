@@ -17,7 +17,6 @@ public class GameScreen implements Screen {
 
     // ======================= THINGS YOU CAN CHANGE =======================
     private static final String MAP_FILE = "tilemaps/maps/mlu-sla.tmx";
-    private static final String PLAYER_NAME = "Thon Chey";
     // Where he appears (in map pixels, (0,0) = bottom-left). This is on the dirt road.
     private static final float START_X = 480f;
     private static final float START_Y = 330f;
@@ -39,7 +38,7 @@ public class GameScreen implements Screen {
     public GameScreen(Main game) {
         this.game = game;
         this.map = new GameMap(MAP_FILE, game.batch);
-        this.player = new Player(PLAYER_NAME, START_X, START_Y);
+        this.player = new Player(START_X, START_Y);
         this.extras.add(player);
         this.textFont = Fonts.load("fonts/button.ttf", 14, Color.WHITE, 1.5f, Color.BLACK);
         updateCamera();
@@ -95,11 +94,9 @@ public class GameScreen implements Screen {
         game.batch.setProjectionMatrix(camera.combined);
         game.batch.begin();
 
-        layout.setText(textFont, player.getName());
         textFont.draw(game.batch, layout, player.getX() - layout.width / 2f, player.getY() + 56f);
 
-        textFont.draw(game.batch, "WASD / Arrows: move     ESC: menu",
-                camera.position.x - VIEW_W / 2f + 8f, camera.position.y + VIEW_H / 2f - 8f);
+
         game.batch.end();
     }
 

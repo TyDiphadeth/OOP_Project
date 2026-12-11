@@ -207,10 +207,20 @@ public class MainMenuScreen implements Screen {
 
     @Override
     public void render(float delta) {
-        if (startRequested) {
-            game.switchScreen(new GameScreen(game));   // NEW GAME was clicked
-            return;
-        }
+    if (startRequested) {
+        game.switchScreen(
+            new CutsceneScreen(() -> game.switchScreen(new GameScreen(game)))
+                .addSlide("cutscene/blackscreen.jpg",
+                 "Once upon a time, there lived a couple. ...")
+                .addSlide("cutscene/2.jpg", "One night the wife dreamt that she could pick the whole bunch of coconuts...")
+                .addSlide("cutscene/1.jpg", "and saw a full moon.")
+                .addSlide("cutscene/blackscreen.jpg",
+                 "When she got up in the morning, she walked toward a fortune-teller's house, but he was not at home; so the woman told the fortune-teller's wife about her dream. ...")
+                .addSlide("cutscene/3.jpg", "The fortune-teller’s wife thought that the woman would have a baby boy, and the child would become a dignitary...")
+                .addSlide("cutscene/4.jpg", "Instead of telling the woman the truth, she told her that the baby boy would become a servant.")
+        );
+        return;
+    }
         ScreenUtils.clear(0f, 0f, 0f, 1f);
         stage.act(Math.min(delta, 1 / 30f));
         stage.draw();
@@ -232,6 +242,7 @@ public class MainMenuScreen implements Screen {
 
     @Override
     public void dispose() {
+    
         stage.dispose();
         for (Texture t : textures) t.dispose();
         if (titleFont != null) titleFont.dispose();

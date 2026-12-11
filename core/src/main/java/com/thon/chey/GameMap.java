@@ -30,7 +30,6 @@ import java.util.Comparator;
  */
 public class GameMap implements Disposable {
 
-    // ======================= THINGS YOU CAN CHANGE =======================
     /** Tile layers (names from Tiled) that the player cannot walk on. */
     private static final String[] BLOCKING_TILE_LAYERS = {"pond-tile", "f1", "f2"};
     /** Object layers whose pictures are flat on the ground (drawn under the player, never in front). */
@@ -45,7 +44,6 @@ public class GameMap implements Disposable {
     /** Size of the invisible box at the bottom of every tree trunk. */
     private static final float TRUNK_W = 22f;
     private static final float TRUNK_H = 14f;
-    // ======================================================================
 
     /** Draws things with a higher y first (they are further away), lower y last (in front). */
     private static final Comparator<SortedDrawable> FAR_TO_NEAR =

@@ -70,13 +70,10 @@ public class MainMenuScreen implements Screen {
         this.game = game;
         this.stage = new Stage(new FitViewport(WORLD_W, WORLD_H), game.batch);
 
-        // Actors are drawn in the order they are added: first = at the back.
         buildBackground();
         buildTitle();
         buildButtons();
     }
-
-    // ---------------------------------------------------------------- building the menu
 
     private void buildBackground() {
         // 1) the painting. We scale it to the full height and cut off whatever sticks out on the right.

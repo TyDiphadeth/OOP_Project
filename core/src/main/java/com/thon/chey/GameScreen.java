@@ -23,6 +23,8 @@ public class GameScreen implements Screen {
     private static final float START_Y = 620f;
     // How far Thon Chey auto-runs from the top-left corner after Setthi stops before player takes control.
     private static final float INTRO_RUN_DISTANCE = 120f;
+    // How close Thon Chey needs to be to pick up a grounded horse poop or mlu-sla.
+    private static final float PICKUP_RADIUS = 34f;
     // How much of the map the camera shows. Smaller numbers = more zoomed in.
     // Keep the 3:2 shape, because the window is 960 x 640.
     private static final float VIEW_W = 640f;
@@ -35,9 +37,11 @@ public class GameScreen implements Screen {
     private final GameMap map;
     private final Player player;
     private final SetthiHorseNpc setthi;
+    private final DroppedItemManager droppedItems;
     private final Array<SortedDrawable> extras = new Array<>();   // things drawn together with the trees
     private final BitmapFont textFont;
     private final GlyphLayout layout = new GlyphLayout();
+    private DroppedItem nearestPickable;
     private boolean playerAppeared = false;
     private boolean playerControllable = false;
     private boolean cameraLockedToPlayer = false;
@@ -47,7 +51,7 @@ public class GameScreen implements Screen {
         this.map = new GameMap(MAP_FILE, game.batch);
         this.player = new Player(START_X, START_Y);
         this.setthi = new SetthiHorseNpc();
-        this.extras.add(setthi);
+        this.droppedItems = new DroppedItemManager();
         this.textFont = Fonts.load("fonts/button.ttf", 14, Color.WHITE, 1.5f, Color.BLACK);
         snapCameraTo(setthi.getX(), setthi.getY());
     }
@@ -69,7 +73,6 @@ public class GameScreen implements Screen {
         setthi.update(delta);
         if (!playerAppeared && setthi.hasStopped()) {
             playerAppeared = true;
-            extras.add(player);
         }
 
         // 2) auto-run Thon Chey a short distance onto the road, then stop immediately for player control
@@ -89,11 +92,29 @@ public class GameScreen implements Screen {
                 player.update(delta, moveX, moveY, map);
             }
         }
+
+        // 3) update falling/grounded horse poop and mlu-sla, and handle pickup input (E or SPACE)
+        droppedItems.update(delta, setthi, player, playerAppeared, map);
+        nearestPickable = null;
+        if (playerControllable && !player.isPicking()) {
+            nearestPickable = droppedItems.findNearestPickable(player.getCenterX(), player.getCenterY(), PICKUP_RADIUS);
+            if (nearestPickable != null
+                    && (Gdx.input.isKeyJustPressed(Input.Keys.E) || Gdx.input.isKeyJustPressed(Input.Keys.SPACE))) {
+                player.startPick(nearestPickable.getX(), nearestPickable.getGroundY());
+                droppedItems.collect(nearestPickable);
+                nearestPickable = null;
+            }
+        }
+
         updateCamera(delta);
 
-        // 3) draw
+        // 4) draw
         ScreenUtils.clear(0.05f, 0.07f, 0.05f, 1f);
         viewport.apply();
+        extras.clear();
+        extras.add(setthi);
+        if (playerAppeared) extras.add(player);
+        droppedItems.appendTo(extras);
         map.render(camera, extras);
         drawTexts();
     }
@@ -134,14 +155,25 @@ public class GameScreen implements Screen {
         return MathUtils.clamp(target, viewSize / 2f, mapSize - viewSize / 2f);
     }
 
-    /** The name above the player's head and a little help text in the corner. */
+    /** Draws pickup prompt over nearby items and the collected item counters in the corner. */
     private void drawTexts() {
         if (!playerAppeared) return;
         game.batch.setProjectionMatrix(camera.combined);
         game.batch.begin();
 
-        textFont.draw(game.batch, layout, player.getX() - layout.width / 2f, player.getY() + 56f);
+        if (nearestPickable != null) {
+            layout.setText(textFont, "[E]");
+            textFont.draw(game.batch, layout,
+                    nearestPickable.getX() - layout.width / 2f,
+                    nearestPickable.getPromptY());
+        }
 
+        float camRight = camera.position.x + VIEW_W / 2f;
+        float camTop = camera.position.y + VIEW_H / 2f;
+        String hud = "Mlu-Sla: " + droppedItems.getPickedMluSlaCount()
+                + "   Horse Poop: " + droppedItems.getPickedPoopCount();
+        layout.setText(textFont, hud);
+        textFont.draw(game.batch, layout, camRight - layout.width - 12f, camTop - 10f);
 
         game.batch.end();
     }
@@ -162,6 +194,7 @@ public class GameScreen implements Screen {
         map.dispose();
         player.dispose();
         setthi.dispose();
+        droppedItems.dispose();
         textFont.dispose();
     }
 }

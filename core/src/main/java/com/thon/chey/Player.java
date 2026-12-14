@@ -2,6 +2,7 @@ package com.thon.chey;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.Batch;
@@ -21,14 +22,25 @@ public class Player implements SortedDrawable {
         boolean isBlocked(Rectangle bounds);
     }
 
-    private static final float MOVE_SPEED = 140f;
+    private static final float MOVE_SPEED = 100f;
     private static final float FRAME_DURATION = 0.11f;
+    private static final float HORIZONTAL_FRAME_DURATION = 0.07f;
+    private static final float PICK_DURATION = 0.25f;
     private static final float DRAW_HEIGHT = 48f;
     private static final float HITBOX_WIDTH = 20f;
     private static final float HITBOX_HEIGHT = 14f;
+    // Matches the vertical top/bottom margin ratios of Idle1.png (20px top, 7px bottom for a 220px sprite)
+    private static final float TOP_PAD_RATIO = 20f / 220f;
+    private static final float BOTTOM_PAD_RATIO = 7f / 220f;
 
     private final Rectangle bounds;
     private final Array<Texture> loadedTextures = new Array<>();
+    private final TextureRegion idleFront;
+    private final TextureRegion idleBack;
+    private final TextureRegion pickFront;
+    private final TextureRegion pickBack;
+    private final TextureRegion pickLeft;
+    private final TextureRegion pickRight;
     private final Animation<TextureRegion> walkDown;
     private final Animation<TextureRegion> walkUp;
     private final Animation<TextureRegion> walkLeft;
@@ -37,47 +49,142 @@ public class Player implements SortedDrawable {
     private Direction facing = Direction.DOWN;
     private boolean moving;
     private float stateTime;
+    private float pickTimer;
 
     public Player(float startX, float startY) {
         bounds = new Rectangle(startX, startY, HITBOX_WIDTH, HITBOX_HEIGHT);
 
+        idleFront = loadFrame("player/Idle1.png");
+        idleBack = loadFrame("player/Idle2.png");
+        pickFront = loadFrame("player/pick-front.png");
+        pickBack = loadFrame("player/pick-back.png");
+        pickLeft = loadFrame("player/pick-left.png");
+        pickRight = loadFrame("player/pick-right.png");
+
         walkDown = loadAnimation(
-            "characters/thonchey/run-down1.png",
-            "characters/thonchey/run-down2.png",
-            "characters/thonchey/run-down3.png"
+            "player/run-down1.png",
+            "player/run-down2.png",
+            "player/run-down3.png",
+            "player/run-down4.png",
+            "player/run-down5.png",
+            "player/run-down6.png"
         );
         walkUp = loadAnimation(
-            "characters/thonchey/run-up1.png",
-            "characters/thonchey/run-up2.png",
-            "characters/thonchey/run-up3.png"
+            "player/run-up1.png",
+            "player/run-up2.png",
+            "player/run-up3.png",
+            "player/run-up4.png",
+            "player/run-up5.png",
+            "player/run-up6.png"
         );
-        walkLeft = loadAnimation(
-            "characters/thonchey/run-left1.png",
-            "characters/thonchey/run-left2.png",
-            "characters/thonchey/run-left3.png",
-            "characters/thonchey/run-left4.png",
-            "characters/thonchey/run-left5.png"
+        walkLeft = loadAlignedAnimation(HORIZONTAL_FRAME_DURATION,
+            "player/run-left1.png",
+            "player/run-left2.png",
+            "player/run-left3.png",
+            "player/run-left4.png",
+            "player/run-left5.png",
+            "player/run-left6.png",
+            "player/run-left7.png",
+            "player/run-left8.png",
+            "player/run-left9.png",
+            "player/run-left10.png"
         );
-        walkRight = loadAnimation(
-            "characters/thonchey/run-right1.png",
-            "characters/thonchey/run-right2.png",
-            "characters/thonchey/run-right3.png",
-            "characters/thonchey/run-right.png",
-            "characters/thonchey/run-right5.png"
+        walkRight = loadAlignedAnimation(HORIZONTAL_FRAME_DURATION,
+            "player/run-right1.png",
+            "player/run-right2.png",
+            "player/run-right3.png",
+            "player/run-right4.png",
+            "player/run-right5.png",
+            "player/run-right6.png",
+            "player/run-right7.png",
+            "player/run-right8.png",
+            "player/run-right9.png",
+            "player/run-right10.png"
         );
+    }
+
+    private TextureRegion loadFrame(String path) {
+        Texture texture = new Texture(Gdx.files.internal(path));
+        texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+        loadedTextures.add(texture);
+        return new TextureRegion(texture);
     }
 
     private Animation<TextureRegion> loadAnimation(String... paths) {
         TextureRegion[] frames = new TextureRegion[paths.length];
         for (int i = 0; i < paths.length; i++) {
-            Texture texture = new Texture(Gdx.files.internal(paths[i]));
-            texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
-            loadedTextures.add(texture);
-            frames[i] = new TextureRegion(texture);
+            frames[i] = loadFrame(paths[i]);
         }
         Animation<TextureRegion> animation = new Animation<>(FRAME_DURATION, frames);
         animation.setPlayMode(Animation.PlayMode.LOOP);
         return animation;
+    }
+
+    /**
+     * Loads an animation and normalizes vertical transparent padding across frames so
+     * visual character height and vertical alignment match the idle and up/down sprites.
+     */
+    private Animation<TextureRegion> loadAlignedAnimation(float frameDuration, String... paths) {
+        Texture[] textures = new Texture[paths.length];
+        int[] minYs = new int[paths.length];
+        int maxSpan = 1;
+
+        for (int i = 0; i < paths.length; i++) {
+            Pixmap pixmap = new Pixmap(Gdx.files.internal(paths[i]));
+            int width = pixmap.getWidth();
+            int height = pixmap.getHeight();
+            int minY = findTopOpaqueRow(pixmap, width, height);
+            int maxY = findBottomOpaqueRow(pixmap, width, height);
+
+            Texture texture = new Texture(pixmap);
+            pixmap.dispose();
+            texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+            loadedTextures.add(texture);
+
+            textures[i] = texture;
+            minYs[i] = minY;
+            if (maxY >= minY) {
+                maxSpan = Math.max(maxSpan, maxY - minY + 1);
+            }
+        }
+
+        int topPad = Math.round(maxSpan * TOP_PAD_RATIO);
+        int bottomPad = Math.round(maxSpan * BOTTOM_PAD_RATIO);
+        int targetCropHeight = maxSpan + topPad + bottomPad;
+
+        TextureRegion[] frames = new TextureRegion[paths.length];
+        for (int i = 0; i < paths.length; i++) {
+            Texture texture = textures[i];
+            int cropHeight = Math.min(texture.getHeight(), targetCropHeight);
+            int cropY = MathUtils.clamp(minYs[i] - topPad, 0, texture.getHeight() - cropHeight);
+            frames[i] = new TextureRegion(texture, 0, cropY, texture.getWidth(), cropHeight);
+        }
+
+        Animation<TextureRegion> animation = new Animation<>(frameDuration, frames);
+        animation.setPlayMode(Animation.PlayMode.LOOP);
+        return animation;
+    }
+
+    private static int findTopOpaqueRow(Pixmap pixmap, int width, int height) {
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                if ((pixmap.getPixel(x, y) & 0xFF) > 10) {
+                    return y;
+                }
+            }
+        }
+        return 0;
+    }
+
+    private static int findBottomOpaqueRow(Pixmap pixmap, int width, int height) {
+        for (int y = height - 1; y >= 0; y--) {
+            for (int x = 0; x < width; x++) {
+                if ((pixmap.getPixel(x, y) & 0xFF) > 10) {
+                    return y;
+                }
+            }
+        }
+        return height - 1;
     }
 
     public void update(float delta, float mapWidth, float mapHeight, CollisionChecker collisionChecker) {
@@ -99,6 +206,12 @@ public class Player implements SortedDrawable {
 
     private void update(float delta, float dx, float dy, float mapWidth, float mapHeight,
                         CollisionChecker collisionChecker) {
+        if (pickTimer > 0f) {
+            pickTimer = Math.max(0f, pickTimer - delta);
+            moving = false;
+            return;
+        }
+
         moving = dx != 0f || dy != 0f;
         if (!moving) {
             stateTime = 0f;
@@ -139,7 +252,68 @@ public class Player implements SortedDrawable {
         batch.draw(frame, drawX, bounds.y, drawWidth, DRAW_HEIGHT);
     }
 
+    /** Plays the directional pick-up pose facing toward the target ground item. */
+    public void startPick(float targetX, float targetY) {
+        float dx = targetX - getCenterX();
+        float dy = targetY - getCenterY();
+        if (dx != 0f || dy != 0f) {
+            updateFacing(dx, dy);
+        }
+        pickTimer = PICK_DURATION;
+        moving = false;
+        stateTime = 0f;
+    }
+
+    public boolean isPicking() {
+        return pickTimer > 0f;
+    }
+
+    public boolean isMoving() {
+        return moving;
+    }
+
+    /** World X of Thon Chey's shoulder bag based on his current facing direction. */
+    public float getBagX() {
+        switch (facing) {
+            case LEFT:
+                return getCenterX() + 8f;
+            case RIGHT:
+                return getCenterX() - 8f;
+            case UP:
+                return getCenterX() - 7f;
+            case DOWN:
+            default:
+                return getCenterX() + 7f;
+        }
+    }
+
+    /** Height of Thon Chey's bag above ground Y (bounds.y). */
+    public float getBagHeight() {
+        return 19f;
+    }
+
+    /** Horizontal direction (+1 right, -1 left) pointing outward from the bag side. */
+    public float getBagDropDirectionX() {
+        return (facing == Direction.RIGHT || facing == Direction.UP) ? -1f : 1f;
+    }
+
     private TextureRegion getCurrentFrame() {
+        if (pickTimer > 0f) {
+            switch (facing) {
+                case UP:
+                    return pickBack;
+                case LEFT:
+                    return pickLeft;
+                case RIGHT:
+                    return pickRight;
+                case DOWN:
+                default:
+                    return pickFront;
+            }
+        }
+        if (!moving) {
+            return facing == Direction.UP ? idleBack : idleFront;
+        }
         Animation<TextureRegion> animation;
         switch (facing) {
             case UP:
@@ -156,7 +330,7 @@ public class Player implements SortedDrawable {
                 animation = walkDown;
                 break;
         }
-        return moving ? animation.getKeyFrame(stateTime, true) : animation.getKeyFrame(0f);
+        return animation.getKeyFrame(stateTime, true);
     }
 
     public float getCenterX() {

@@ -288,6 +288,20 @@ public class SetthiHorseNpc implements SortedDrawable, Disposable {
         return y;
     }
 
+    /** Approximate world X directly under the horse's rear/tail. */
+    public float getButtX() {
+        return x - 26f;
+    }
+
+    /** Ground Y at the horse's hooves. */
+    public float getGroundY() {
+        return y + 2f;
+    }
+
+    public boolean isMoving() {
+        return state == State.RUN_TO_FORK || state == State.STOPPING || state == State.RUN_TO_EXIT;
+    }
+
     @Override
     public void dispose() {
         for (Texture texture : loadedTextures) {

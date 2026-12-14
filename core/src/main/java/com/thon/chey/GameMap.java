@@ -57,9 +57,8 @@ public class GameMap implements Disposable {
     private final int tileWidth, tileHeight;
     private final float widthPx, heightPx;
 
-    private final Array<TiledMapTileLayer> tileLayers = new Array<>();
+    private final Array<Runnable> backgroundDraws = new Array<>();
     private final Array<TiledMapTileLayer> blockingLayers = new Array<>();
-    private final Array<SortedDrawable> groundProps = new Array<>();
     private final Array<SortedDrawable> standingProps = new Array<>();
     private final Array<Rectangle> blockers = new Array<>();
     private final Array<SortedDrawable> drawList = new Array<>();
@@ -91,21 +90,29 @@ public class GameMap implements Disposable {
                 collectLayers(((MapGroupLayer) layer).getLayers(), visible);
 
             } else if (layer instanceof TiledMapTileLayer) {
-                TiledMapTileLayer tileLayer = (TiledMapTileLayer) layer;
-                if (visible) tileLayers.add(tileLayer);
+                final TiledMapTileLayer tileLayer = (TiledMapTileLayer) layer;
+                if (visible) backgroundDraws.add(() -> renderer.renderTileLayer(tileLayer));
                 if (contains(BLOCKING_TILE_LAYERS, layer.getName())) blockingLayers.add(tileLayer);
 
             } else if (visible) {
                 boolean flat = contains(GROUND_OBJECT_LAYERS, layer.getName());
+                final Array<SortedDrawable> layerFlatProps = new Array<>();
                 for (MapObject object : layer.getObjects()) {
-                    if (object instanceof TextureMapObject) addProp((TextureMapObject) object, flat);
+                    if (object instanceof TextureMapObject) addProp((TextureMapObject) object, flat, layerFlatProps);
+                }
+                if (layerFlatProps.size > 0) {
+                    backgroundDraws.add(() -> {
+                        for (int i = 0; i < layerFlatProps.size; i++) {
+                            layerFlatProps.get(i).draw(batch);
+                        }
+                    });
                 }
             }
         }
     }
 
     /** A "prop" is a picture placed on the map in Tiled (a tree, a rock, a shadow...). */
-    private void addProp(TextureMapObject object, boolean flat) {
+    private void addProp(TextureMapObject object, boolean flat, Array<SortedDrawable> layerFlatProps) {
         final TextureRegion region = object.getTextureRegion();
         if (region == null) return;
         final float x = object.getX();
@@ -130,7 +137,7 @@ public class GameMap implements Disposable {
         // Flat = in a "ground" layer, rotated (tree shadows), or too short to be a tree.
         float heightPx = region.getRegionHeight() * scaleY;
         if (flat || rotation != 0f || heightPx < MIN_STANDING_HEIGHT) {
-            groundProps.add(prop);
+            layerFlatProps.add(prop);
         } else {
             standingProps.add(prop);
             if (TREES_BLOCK_PLAYER) {
@@ -153,8 +160,7 @@ public class GameMap implements Disposable {
         renderer.setView(camera);
 
         batch.begin();
-        for (TiledMapTileLayer layer : tileLayers) renderer.renderTileLayer(layer);
-        for (SortedDrawable prop : groundProps) prop.draw(batch);
+        for (int i = 0; i < backgroundDraws.size; i++) backgroundDraws.get(i).run();
 
         drawList.clear();
         drawList.addAll(standingProps);

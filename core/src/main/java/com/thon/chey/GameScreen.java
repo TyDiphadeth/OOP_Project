@@ -11,7 +11,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
 
 /** The screen you reach after clicking NEW GAME: the map with Thon Chey on it. */
 public class GameScreen implements Screen {
@@ -33,7 +33,7 @@ public class GameScreen implements Screen {
 
     private final Main game;
     private final OrthographicCamera camera = new OrthographicCamera();
-    private final FitViewport viewport = new FitViewport(VIEW_W, VIEW_H, camera);
+    private final ExtendViewport viewport = new ExtendViewport(VIEW_W, VIEW_H, camera);
     private final GameMap map;
     private final Player player;
     private final SetthiHorseNpc setthi;

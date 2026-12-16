@@ -25,8 +25,7 @@ public class GameScreen implements Screen {
     private static final float INTRO_RUN_DISTANCE = 120f;
     // How close Thon Chey needs to be to pick up a grounded horse poop or mlu-sla.
     private static final float PICKUP_RADIUS = 34f;
-    // How much of the map the camera shows. Smaller numbers = more zoomed in.
-    // Keep the 3:2 shape, because the window is 960 x 640.
+    // Minimum area of the map the camera shows. Wider windows reveal more of the map.
     private static final float VIEW_W = 640f;
     private static final float VIEW_H = VIEW_W * 640f / 960f;
     // ======================================================================
@@ -121,8 +120,8 @@ public class GameScreen implements Screen {
 
     private void snapCameraTo(float targetX, float targetY) {
         camera.position.set(
-                follow(targetX, VIEW_W, map.getWidth()),
-                follow(targetY, VIEW_H, map.getHeight()),
+                follow(targetX, viewport.getWorldWidth(), map.getWidth()),
+                follow(targetY, viewport.getWorldHeight(), map.getHeight()),
                 0f);
         camera.update();
     }
@@ -134,14 +133,18 @@ public class GameScreen implements Screen {
             return;
         }
 
-        float targetX = follow(player.getX(), VIEW_W, map.getWidth());
-        float targetY = follow(player.getY(), VIEW_H, map.getHeight());
+        float viewWidth = viewport.getWorldWidth();
+        float viewHeight = viewport.getWorldHeight();
+        float targetX = follow(player.getX(), viewWidth, map.getWidth());
+        float targetY = follow(player.getY(), viewHeight, map.getHeight());
         if (cameraLockedToPlayer) {
             camera.position.set(targetX, targetY, 0f);
         } else {
             float alpha = 1f - (float) Math.exp(-5f * delta);
-            camera.position.x = MathUtils.lerp(camera.position.x, targetX, alpha);
-            camera.position.y = MathUtils.lerp(camera.position.y, targetY, alpha);
+            camera.position.x = follow(MathUtils.lerp(camera.position.x, targetX, alpha),
+                    viewWidth, map.getWidth());
+            camera.position.y = follow(MathUtils.lerp(camera.position.y, targetY, alpha),
+                    viewHeight, map.getHeight());
             if (Math.abs(camera.position.x - targetX) < 0.5f && Math.abs(camera.position.y - targetY) < 0.5f) {
                 camera.position.set(targetX, targetY, 0f);
                 cameraLockedToPlayer = true;
@@ -168,8 +171,8 @@ public class GameScreen implements Screen {
                     nearestPickable.getPromptY());
         }
 
-        float camRight = camera.position.x + VIEW_W / 2f;
-        float camTop = camera.position.y + VIEW_H / 2f;
+        float camRight = camera.position.x + viewport.getWorldWidth() / 2f;
+        float camTop = camera.position.y + viewport.getWorldHeight() / 2f;
         String hud = "Mlu-Sla: " + droppedItems.getPickedMluSlaCount()
                 + "   Horse Poop: " + droppedItems.getPickedPoopCount();
         layout.setText(textFont, hud);

@@ -9,6 +9,8 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -22,7 +24,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
 /**
- * The main menu: painting on the left, green panel with 3 buttons on the right.
+ * The main menu: full-screen painting, title at the top left, plain text menu below it.
  *
  * Everything is placed on a virtual canvas of 960 x 640 units. (0,0) is the BOTTOM-LEFT corner.
  * If the window is resized, the whole canvas is scaled to fit, so the layout never breaks.
@@ -34,26 +36,30 @@ public class MainMenuScreen implements Screen {
     private static final float WORLD_W = 960f;
     private static final float WORLD_H = 640f;
 
-    // The green panel starts at this x. Everything left of it is the painting.
-    private static final float PANEL_X = 694f;
-    private static final float PANEL_W = WORLD_W - PANEL_X;
-    private static final Color PANEL_GREEN = new Color(0x93C252ff);
+    // Dark shade on the left side, so the text is easy to read
+    private static final float SHADE_W = 600f;
+    private static final float SHADE_ALPHA = 0.75f;
 
-    // Buttons
-    private static final float BUTTON_W = 220f;
-    private static final float BUTTON_H = 90f;
-    private static final int BUTTON_FONT_SIZE = 26;
-    // Vertical centre of each button, measured from the BOTTOM of the window: NEW GAME, OPTION, EXIT
-    private static final float[] BUTTON_CENTER_Y = {431f, 263f, 95f};
+    // Menu items
+    private static final float ITEM_X = 96f;
+    private static final float ITEM_W = 240f;
+    private static final float ITEM_H = 40f;
+    private static final int BUTTON_FONT_SIZE = 24;
+    private static final Color ITEM_COLOR = new Color(0xA6A69EFF);
+    private static final Color ITEM_HOVER_COLOR = new Color(0xF2CC7AFF);   // warm gold
+    private static final float HOVER_SHIFT = 10f;
+    // Vertical centre of each item, measured from the BOTTOM: NEW GAME, PUZZLE, SETTING, EXIT
+    private static final float[] BUTTON_CENTER_Y = {460f, 418f, 376f, 312f};
 
     // Title
     private static final String TITLE_TEXT = "THON CHEY";
-    private static final int TITLE_FONT_SIZE = 72;
-    private static final float TITLE_RIGHT_X = 930f;          // the right end of the title text
-    private static final float TITLE_CENTER_FROM_TOP = 78f;   // how far the title is from the top
+    private static final int TITLE_FONT_SIZE = 52;
+    private static final float TITLE_LEFT_X = 48f;
+    private static final float TITLE_CENTER_FROM_TOP = 80f;
+    private static final Color TITLE_COLOR = new Color(0xE4E4DCFF);
 
     // Files (inside the "assets" folder)
-    private static final String BACKGROUND_FILE = "menu/background.png";
+    private static final String BACKGROUND_FILE = "menu/b0.png";
     private static final String TITLE_FONT_FILE = "fonts/title.ttf";
     private static final String BUTTON_FONT_FILE = "fonts/button.ttf";
     // =====================================================================
@@ -73,73 +79,84 @@ public class MainMenuScreen implements Screen {
         buildBackground();
         buildTitle();
         buildButtons();
+
+        // the whole menu fades in when it opens
+        stage.getRoot().getColor().a = 0f;
+        stage.addAction(Actions.fadeIn(0.8f));
     }
 
     private void buildBackground() {
-        // 1) the painting. We scale it to the full height and cut off whatever sticks out on the right.
+        // 1) the painting fills the whole screen. Extra edges are cut off equally, so nothing is stretched.
         Texture painting = track(new Texture(Gdx.files.internal(BACKGROUND_FILE)));
         painting.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
-        int srcW = Math.min(painting.getWidth(), Math.round(painting.getHeight() * (PANEL_X / WORLD_H)));
-        Image paintingImage = new Image(new TextureRegion(painting, 0, 0, srcW, painting.getHeight()));
-        paintingImage.setBounds(0, 0, PANEL_X, WORLD_H);
+        int srcW = Math.min(painting.getWidth(), Math.round(painting.getHeight() * (WORLD_W / WORLD_H)));
+        int srcH = Math.min(painting.getHeight(), Math.round(painting.getWidth() * (WORLD_H / WORLD_W)));
+        Image paintingImage = new Image(new TextureRegion(painting,
+                (painting.getWidth() - srcW) / 2, (painting.getHeight() - srcH) / 2, srcW, srcH));
+        paintingImage.setBounds(0, 0, WORLD_W, WORLD_H);
+        // very slow zoom in and out, so the picture feels alive
+        paintingImage.setOrigin(Align.center);
+        paintingImage.addAction(Actions.forever(Actions.sequence(
+                Actions.scaleTo(1.05f, 1.05f, 14f), Actions.scaleTo(1f, 1f, 14f))));
         stage.addActor(paintingImage);
 
-        // 2) the green panel (a 1x1 white pixel stretched and tinted green)
-        Texture pixel = makePixel();
-        Image panel = new Image(pixel);
-        panel.setColor(PANEL_GREEN);
-        panel.setBounds(PANEL_X, 0, PANEL_W, WORLD_H);
-        stage.addActor(panel);
-
-        // 3) the thin dark line between painting and panel
-        Image divider = new Image(pixel);
-        divider.setColor(new Color(0.25f, 0.28f, 0.2f, 1f));
-        divider.setBounds(PANEL_X - 1f, 0, 2f, WORLD_H);
-        stage.addActor(divider);
+        // 2) a soft shade that fades from dark (left) to clear (right)
+        Image shade = new Image(makeSideShade());
+        shade.setBounds(0, 0, SHADE_W, WORLD_H);
+        stage.addActor(shade);
     }
 
     private void buildTitle() {
         titleFont = Fonts.load(TITLE_FONT_FILE, TITLE_FONT_SIZE);
-        Label title = new Label(TITLE_TEXT, new Label.LabelStyle(titleFont, Color.BLACK));
-        float w = 640f, h = 110f;
-        title.setAlignment(Align.right);
-        title.setBounds(TITLE_RIGHT_X - w, WORLD_H - TITLE_CENTER_FROM_TOP - h / 2f, w, h);
+        Label title = new Label(TITLE_TEXT, new Label.LabelStyle(titleFont, TITLE_COLOR));
+        float w = 640f, h = 80f;
+        title.setAlignment(Align.left);
+        title.setBounds(TITLE_LEFT_X, WORLD_H - TITLE_CENTER_FROM_TOP - h / 2f, w, h);
         stage.addActor(title);
+
+        // short gold line under the title
+        Image line = new Image(makePixel());
+        line.setColor(ITEM_HOVER_COLOR);
+        line.setBounds(TITLE_LEFT_X + 2f, 516f, 64f, 2f);
+        stage.addActor(line);
     }
 
     private void buildButtons() {
         buttonFont = Fonts.load(BUTTON_FONT_FILE, BUTTON_FONT_SIZE);
-        int radius = (int) (BUTTON_H * 0.32f);
 
-        // Three looks for a button: normal, mouse over it, being pressed.
+        // Plain text items with no box. The text turns white under the mouse.
         TextButton.TextButtonStyle style = new TextButton.TextButtonStyle();
         style.font = buttonFont;
-        style.fontColor = Color.WHITE;
-        style.up = drawable(makeRoundedGradient((int) BUTTON_W, (int) BUTTON_H, radius,
-                new Color(0.03f, 0.03f, 0.03f, 1f), new Color(0.40f, 0.40f, 0.40f, 1f)));
-        style.over = drawable(makeRoundedGradient((int) BUTTON_W, (int) BUTTON_H, radius,
-                new Color(0.12f, 0.12f, 0.12f, 1f), new Color(0.55f, 0.55f, 0.55f, 1f)));
-        style.down = drawable(makeRoundedGradient((int) BUTTON_W, (int) BUTTON_H, radius,
-                new Color(0.40f, 0.40f, 0.40f, 1f), new Color(0.03f, 0.03f, 0.03f, 1f)));
+        style.fontColor = ITEM_COLOR;
+        style.overFontColor = ITEM_HOVER_COLOR;
+        style.downFontColor = Color.GRAY;
 
         // NEW GAME: don't switch screens right here (we are in the middle of handling a click).
         // Just raise a flag; render() will do the switch safely on the next frame.
         addButton("NEW GAME", style, BUTTON_CENTER_Y[0], () -> startRequested = true);
-        addButton("OPTION", style, BUTTON_CENTER_Y[1], this::showOptionToast);
-        addButton("EXIT", style, BUTTON_CENTER_Y[2], () -> Gdx.app.exit());
+        addButton("PUZZLE", style, BUTTON_CENTER_Y[1], () -> {
+            optionToast.setText("Puzzle coming soon!");
+            showOptionToast();
+        });
+        addButton("SETTING", style, BUTTON_CENTER_Y[2], () -> {
+            optionToast.setText("Settings coming soon!");
+            showOptionToast();
+        });
+        addButton("EXIT", style, BUTTON_CENTER_Y[3], () -> Gdx.app.exit());
 
-        // A small message at the bottom of the panel (used by OPTION for now)
-        optionToast = new Label("Options coming soon!", new Label.LabelStyle(buttonFont, Color.BLACK));
-        optionToast.setAlignment(Align.center);
-        optionToast.setBounds(PANEL_X, 8f, PANEL_W, 36f);
+        // A small message at the bottom left (used by PUZZLE and SETTING for now)
+        optionToast = new Label("", new Label.LabelStyle(buttonFont, Color.WHITE));
+        optionToast.setAlignment(Align.left);
+        optionToast.setBounds(TITLE_LEFT_X, 24f, 400f, 36f);
         optionToast.getColor().a = 0f;     // invisible until needed
         stage.addActor(optionToast);
     }
 
     private void addButton(String text, TextButton.TextButtonStyle style, float centerY, Runnable onClick) {
         TextButton button = new TextButton(text, style);
-        button.setSize(BUTTON_W, BUTTON_H);
-        button.setPosition(PANEL_X + (PANEL_W - BUTTON_W) / 2f, centerY - BUTTON_H / 2f);
+        button.getLabel().setAlignment(Align.left);
+        button.setSize(ITEM_W, ITEM_H);
+        button.setPosition(ITEM_X, centerY - ITEM_H / 2f);
         button.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -147,6 +164,33 @@ public class MainMenuScreen implements Screen {
             }
         });
         stage.addActor(button);
+
+        // small gold marker that appears beside the item under the mouse
+        Image marker = new Image(makePixel());
+        marker.setColor(ITEM_HOVER_COLOR);
+        marker.setBounds(ITEM_X - 24f, centerY - 1f, 14f, 2f);
+        marker.getColor().a = 0f;
+        stage.addActor(marker);
+
+        button.addListener(new InputListener() {
+            @Override
+            public void enter(InputEvent event, float x, float y, int pointer, Actor fromActor) {
+                if (pointer != -1) return;      // -1 means the mouse is just moving over it
+                marker.clearActions();
+                marker.addAction(Actions.fadeIn(0.15f));
+                button.getLabelCell().padLeft(HOVER_SHIFT);
+                button.invalidate();
+            }
+
+            @Override
+            public void exit(InputEvent event, float x, float y, int pointer, Actor toActor) {
+                if (pointer != -1 || (toActor != null && toActor.isDescendantOf(button))) return;
+                marker.clearActions();
+                marker.addAction(Actions.fadeOut(0.2f));
+                button.getLabelCell().padLeft(0f);
+                button.invalidate();
+            }
+        });
     }
 
     private void showOptionToast() {
@@ -157,22 +201,15 @@ public class MainMenuScreen implements Screen {
 
     // ---------------------------------------------------------------- texture helpers
 
-    /** Draws a rounded rectangle whose colour goes smoothly from `top` to `bottom`. */
-    private Texture makeRoundedGradient(int w, int h, int radius, Color top, Color bottom) {
-        Pixmap pm = new Pixmap(w, h, Pixmap.Format.RGBA8888);
+    /** A thin horizontal strip: black that fades to transparent from left to right. */
+    private Texture makeSideShade() {
+        int w = 256;
+        Pixmap pm = new Pixmap(w, 1, Pixmap.Format.RGBA8888);
         pm.setBlending(Pixmap.Blending.None);
-        Color c = new Color();
-        for (int py = 0; py < h; py++) {
-            c.set(top).lerp(bottom, py / (float) (h - 1));
-            for (int px = 0; px < w; px++) {
-                // distance from the "inside" of the rectangle; > radius means we are outside the rounded corner
-                float dx = Math.max(Math.max(radius - (px + 0.5f), (px + 0.5f) - (w - radius)), 0f);
-                float dy = Math.max(Math.max(radius - (py + 0.5f), (py + 0.5f) - (h - radius)), 0f);
-                float dist = (float) Math.sqrt(dx * dx + dy * dy);
-                float alpha = MathUtils.clamp(radius - dist + 0.5f, 0f, 1f);
-                pm.setColor(c.r, c.g, c.b, alpha);
-                pm.drawPixel(px, py);
-            }
+        for (int px = 0; px < w; px++) {
+            float t = px / (float) (w - 1);
+            pm.setColor(0f, 0f, 0f, SHADE_ALPHA * MathUtils.clamp(1f - t, 0f, 1f));
+            pm.drawPixel(px, 0);
         }
         Texture tex = new Texture(pm);
         tex.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
@@ -187,10 +224,6 @@ public class MainMenuScreen implements Screen {
         Texture tex = new Texture(pm);
         pm.dispose();
         return track(tex);
-    }
-
-    private TextureRegionDrawable drawable(Texture texture) {
-        return new TextureRegionDrawable(new TextureRegion(texture));
     }
 
     private Texture track(Texture texture) {
@@ -224,6 +257,7 @@ public class MainMenuScreen implements Screen {
         ScreenUtils.clear(0f, 0f, 0f, 1f);
         stage.act(Math.min(delta, 1 / 30f));
         stage.draw();
+        game.batch.setColor(Color.WHITE);   // the batch is shared, so don't leave it see-through
     }
 
     @Override

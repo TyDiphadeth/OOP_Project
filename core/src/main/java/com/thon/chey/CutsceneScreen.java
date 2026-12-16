@@ -28,7 +28,7 @@ public class CutsceneScreen implements Screen {
         Slide(String imagePath, String text) { this.imagePath = imagePath; this.text = text; }
     }
 
-    // ======================= THINGS YOU CAN CHANGE =======================
+    // ======================= Speed =======================
     private static final float SECONDS_PER_CHAR = 0.035f;   // typing speed (lower = faster)
     private static final String FONT_FILE = "fonts/button.ttf";
     private static final int FONT_SIZE = 26;

@@ -41,7 +41,7 @@ public class SetthiHorseNpc implements SortedDrawable, Disposable {
     private static final float END_Y = -36f;
 
     // Movement and timing
-    private static final float RUN_SPEED = 140f;
+    private static final float RUN_SPEED = 120f;
     private static final float IDLE_DURATION = 15f;
 
     // Animation speeds (seconds per frame)

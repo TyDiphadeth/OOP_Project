@@ -21,13 +21,13 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
 
 /**
  * The main menu: full-screen painting, title at the top left, plain text menu below it.
  *
- * Everything is placed on a virtual canvas of 960 x 640 units. (0,0) is the BOTTOM-LEFT corner.
- * If the window is resized, the whole canvas is scaled to fit, so the layout never breaks.
+ * Menu elements are placed on a virtual canvas of 960 x 640 units. (0,0) is the BOTTOM-LEFT corner.
+ * If the window is resized, the canvas expands to fill it while the menu stays anchored to the left.
  */
 public class MainMenuScreen implements Screen {
 
@@ -71,10 +71,14 @@ public class MainMenuScreen implements Screen {
     private BitmapFont buttonFont;
     private Label optionToast;
     private boolean startRequested = false;
+    private Texture backgroundTexture;
+    private TextureRegion backgroundRegion;
+    private Image paintingImage;
+    private Image shadeImage;
 
     public MainMenuScreen(Main game) {
         this.game = game;
-        this.stage = new Stage(new FitViewport(WORLD_W, WORLD_H), game.batch);
+        this.stage = new Stage(new ExtendViewport(WORLD_W, WORLD_H), game.batch);
 
         buildBackground();
         buildTitle();
@@ -87,13 +91,10 @@ public class MainMenuScreen implements Screen {
 
     private void buildBackground() {
         // 1) the painting fills the whole screen. Extra edges are cut off equally, so nothing is stretched.
-        Texture painting = track(new Texture(Gdx.files.internal(BACKGROUND_FILE)));
-        painting.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
-        int srcW = Math.min(painting.getWidth(), Math.round(painting.getHeight() * (WORLD_W / WORLD_H)));
-        int srcH = Math.min(painting.getHeight(), Math.round(painting.getWidth() * (WORLD_H / WORLD_W)));
-        Image paintingImage = new Image(new TextureRegion(painting,
-                (painting.getWidth() - srcW) / 2, (painting.getHeight() - srcH) / 2, srcW, srcH));
-        paintingImage.setBounds(0, 0, WORLD_W, WORLD_H);
+        backgroundTexture = track(new Texture(Gdx.files.internal(BACKGROUND_FILE)));
+        backgroundTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+        backgroundRegion = new TextureRegion(backgroundTexture);
+        paintingImage = new Image(backgroundRegion);
         // very slow zoom in and out, so the picture feels alive
         paintingImage.setOrigin(Align.center);
         paintingImage.addAction(Actions.forever(Actions.sequence(
@@ -101,9 +102,32 @@ public class MainMenuScreen implements Screen {
         stage.addActor(paintingImage);
 
         // 2) a soft shade that fades from dark (left) to clear (right)
-        Image shade = new Image(makeSideShade());
-        shade.setBounds(0, 0, SHADE_W, WORLD_H);
-        stage.addActor(shade);
+        shadeImage = new Image(makeSideShade());
+        stage.addActor(shadeImage);
+        resizeBackground();
+    }
+
+    private void resizeBackground() {
+        float worldWidth = stage.getViewport().getWorldWidth();
+        float worldHeight = stage.getViewport().getWorldHeight();
+        float textureAspect = backgroundTexture.getWidth() / (float) backgroundTexture.getHeight();
+        float worldAspect = worldWidth / worldHeight;
+        int regionWidth = backgroundTexture.getWidth();
+        int regionHeight = backgroundTexture.getHeight();
+        int regionX = 0;
+        int regionY = 0;
+
+        if (textureAspect > worldAspect) {
+            regionWidth = Math.round(backgroundTexture.getHeight() * worldAspect);
+            regionX = (backgroundTexture.getWidth() - regionWidth) / 2;
+        } else {
+            regionHeight = Math.round(backgroundTexture.getWidth() / worldAspect);
+            regionY = (backgroundTexture.getHeight() - regionHeight) / 2;
+        }
+
+        backgroundRegion.setRegion(regionX, regionY, regionWidth, regionHeight);
+        paintingImage.setBounds(0, 0, worldWidth, worldHeight);
+        shadeImage.setBounds(0, 0, SHADE_W, worldHeight);
     }
 
     private void buildTitle() {
@@ -263,6 +287,7 @@ public class MainMenuScreen implements Screen {
     @Override
     public void resize(int width, int height) {
         stage.getViewport().update(width, height, true);
+        resizeBackground();
     }
 
     @Override

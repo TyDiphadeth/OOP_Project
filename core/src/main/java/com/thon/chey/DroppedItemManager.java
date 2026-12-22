@@ -20,7 +20,7 @@ public class DroppedItemManager implements Disposable {
 
     private static final float POOP_FIRST_RUN_DELAY = 0.5f;
     private static final float POOP_RUN_INTERVAL = 1.0f;
-    private static final float MLU_SLA_SPAWN_INTERVAL = 4.0f;
+    private static final float MLU_SLA_DROP_DISTANCE = 60f;
 
     private static final float POOP_FALL_FRAME_DURATION = 0.11f;
     private static final float MLU_SLA_FALL_FRAME_DURATION = 0.07f;
@@ -42,7 +42,10 @@ public class DroppedItemManager implements Disposable {
     private final Array<DroppedItem> items = new Array<>();
     private boolean droppedPoopOnStop = false;
     private float poopRunTimer = POOP_RUN_INTERVAL - POOP_FIRST_RUN_DELAY;
-    private float mluSlaTimer = 0f;
+    private float mluSlaDistanceSinceDrop = 0f;
+    private float lastPlayerX;
+    private float lastPlayerY;
+    private boolean hasPlayerPosition = false;
 
     private int poopDroppedCount = 0;
     private int mluSlaDroppedCount = 0;
@@ -96,13 +99,24 @@ public class DroppedItemManager implements Disposable {
             }
         }
 
-        // 2) Mlu-sla: at most 10 total — drops every 6 seconds only while Thon Chey is running
-        if (playerAppeared && player.isMoving() && mluSlaDroppedCount < MAX_MLU_SLA_DROPS) {
-            mluSlaTimer += delta;
-            if (mluSlaTimer >= MLU_SLA_SPAWN_INTERVAL) {
-                mluSlaTimer -= MLU_SLA_SPAWN_INTERVAL;
-                spawnMluSla(player, map);
-                mluSlaDroppedCount++;
+        // 2) Mlu-sla: at most 10 total — drop one after every short stretch of walking.
+        if (playerAppeared && !hasPlayerPosition) {
+            lastPlayerX = player.getX();
+            lastPlayerY = player.getY();
+            hasPlayerPosition = true;
+        } else if (playerAppeared) {
+            float dx = player.getX() - lastPlayerX;
+            float dy = player.getY() - lastPlayerY;
+            lastPlayerX = player.getX();
+            lastPlayerY = player.getY();
+
+            if (player.isMoving() && mluSlaDroppedCount < MAX_MLU_SLA_DROPS) {
+                mluSlaDistanceSinceDrop += (float) Math.sqrt(dx * dx + dy * dy);
+                if (mluSlaDistanceSinceDrop >= MLU_SLA_DROP_DISTANCE) {
+                    mluSlaDistanceSinceDrop -= MLU_SLA_DROP_DISTANCE;
+                    spawnMluSla(player, map);
+                    mluSlaDroppedCount++;
+                }
             }
         }
 

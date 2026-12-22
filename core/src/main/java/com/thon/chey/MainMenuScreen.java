@@ -267,11 +267,11 @@ public class MainMenuScreen implements Screen {
     if (startRequested) {
         game.switchScreen(
             new CutsceneScreen(() -> game.switchScreen(new GameScreen(game)))
-                .addSlide("cutscene/blackscreen.jpg",
+                .addSlide("cutscene/blackscreen.png",
                  "Once upon a time, there lived a couple. ...")
                 .addSlide("cutscene/2.jpg", "One night the wife dreamt that she could pick the whole bunch of coconuts...")
                 .addSlide("cutscene/1.jpg", "and saw a full moon.")
-                .addSlide("cutscene/blackscreen.jpg",
+                .addSlide("cutscene/blackscreen.png",
                  "When she got up in the morning, she walked toward a fortune-teller's house, but he was not at home; so the woman told the fortune-teller's wife about her dream. ...")
                 .addSlide("cutscene/3.jpg", "The fortune-teller’s wife thought that the woman would have a baby boy, and the child would become a dignitary...")
                 .addSlide("cutscene/4.jpg", "Instead of telling the woman the truth, she told her that the baby boy would become a servant.")

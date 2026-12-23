@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="100" height="80" tilewidth="32" tileheight="32" infinite="0" nextlayerid="17" nextobjectid="5">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="100" height="80" tilewidth="32" tileheight="32" infinite="0" nextlayerid="20" nextobjectid="12">
  <tileset firstgid="1" source="../tilesets/land.tsx"/>
  <tileset firstgid="67" source="../tilesets/base.tsx"/>
  <tileset firstgid="133" source="../tilesets/waving.tsx"/>
@@ -9,6 +9,11 @@
  <tileset firstgid="2539" source="../tilesets/water.tsx"/>
  <tileset firstgid="2605" source="../tilesets/Grass and Path.tsx"/>
  <tileset firstgid="2665" source="../tilesets/tiles.tsx"/>
+<<<<<<< HEAD
+=======
+ <tileset firstgid="2821" source="../tilesets/bridge.tsx"/>
+ <tileset firstgid="2828" source="../tilesets/stone-fence.tsx"/>
+>>>>>>> 95631dda4cf403f3c9b3fd9ddff97721786c0bca
  <group id="10" name="water">
   <layer id="1" name="ground" width="100" height="80">
    <data encoding="base64" compression="zlib">
@@ -59,13 +64,34 @@
  <group id="11" name="ground">
   <layer id="12" name="grass" width="100" height="80">
    <data encoding="base64" compression="zlib">
-   eJztml1SwjAUhX12Fd2APCtPCD6ia3B0IyyFpbAUluINpU7mettGSnJPm3NmvsFCmr+v6d+4fnx4WJOiDMW7b7VCH1jQBxb0gQV9YEEfWNAHFvSBBX1gQR9Y0AcW9IHDULz7ViP0gQV94DAW7/7VBn3gkBLvPi6d/8a7v0uHPrCgDyzoAwv6wII+sKAPLOgDC/rAgj6woA9/psS770uEPrCgDzzoAweuDyzoAwv6wII+MLhHvMcwd+4d7/HMHfrAIFe8xzVX6AOHnPEe29zIHe/xzQ36wKFEvMc4J0rkTdpZDfRBfjsM/R6XC3WNYdX1MlDvk7CLkO3DWJm+cnofq4x1nJbOdmD+5LfDtmceYweh3NS2dBtPRr1bY75l+9NqRzuK6calnXTxcpEaax5THdzaxlD9WzW3U9qMPTEMwzAMwzDLitzjbV5bTuHvbvuebXzI88Gurf+CbJ+n1hXXEdcfvlfbej/ohGeer5bf56Kv9l48yY2ea02YH/k8xs9c+vnNqsNyFsqtrnWFPr63dZ1WUf3fMo7vqC0pc4z3k8/GaAsmY+9BpL9N377xOAfeo5x0mZWaD6sOXcYqZ71n0d9d29+M9PGPo/3jZXzFM+ZDjsNz3xrRx/3S6DyV9JLSr741snQfHbJWjug+Us5VSyGsk1Jr5FYftayNaA4+EXzI9eP4ahwb9OHjo/Zz1Rx81LY2kHxY97s1+ih1TU88NprafZRyQh//I/d5a6x96/6KPvx8WNfzZ4B58SL3OesWH9KfJuV/spZKzjUy1nbf+0Ses3x89DmhDz8f1z403T7X5/ON97zU6kPfY+3Fjfec1OrDut+t3UfOe6wEH3+uHbXfXwVyrZHEthu9X83Xc0Qfta+RXD5+AMYIhVI=
+   eJztm8txwjAQhnV2FW4AnxNOBOeYpAYmaYRSXAqlUEpWMc5oNnr5IWlj/TvzDQFkSejzSrIhx0apI8jKoVGnl0ZdlCVK961W3ho1wIcc4EMW8CEL+JAFfMgCPmThitL9qhX4kAV8yALX57LAei6HQ6Nayg/MV0Jw5QZ8wEft+OYq+MiPLzfgIy+h3ICPPA56etSEXMBHekLzE3zAR83AhyzgQxbwIQv4kAV8yAI+ZAEfsoCP8sy9RwIfaZmbE/CRFt//E8BHGZbmSOl+75GY7zngIx9YP2QBH7KADxnodYNc3JauHfCxnYO1HuBjG9bMTfCxHVvMTfCxHVvnBXwsZ831Hnz8HxfwMZ9U8xR8zCd1bsDHPFLnho5Xaqfz9IHeu/reN8vpukLY6nr2n5OqN6Dn11AZVzl+jKsu/nqqva0rzp7xo/euZ8c4mg50ubVt8TYOlnrPlvHuLd/9TOVcTJ+Ljz2N+524mC5yeZgTtnGMdbC0DV/9Zza2a9o0Pb2M4z9seQ8EgUAgEAgEAlEu+vG3W5qb/nt6vmUbH7Sf78f6f6Dn97V1mXWY9evX2XN+nOjQ1zyfI7/XRZ/jXjzKDR9rjh4fehzMay5+/Warw+ZMl+sedek+vo913Tqj/i/6HF9GW1RmMI/rxt/W8rbEROg+CPW3dR1rfk7PfZQbL9Ox8bDVwcvYytnus/DXHu2fAn3844iuBVUJTyEfdB7eXTnCz/u9MXnK6SWmX64c2buPiRz3ddf6iJmr9oLOk1w5stRHLblhjMFFgg9aPwbbPU74KOOj9rnqP/ioLTck+bDtd2v0kWtNjzw32tp95HICH/NIPW+F2rftr+CjnA/bev4kYFxKkXrOWuKD+tPG/CZrr6TMkVDbrvuJmLPK+HA5gY9yPh59aKdjHtfnp9LjUqsPvsd6Izelx6RWH7b9bu0+Uu6xInz8WTtq319pUuVIZNstP67m9Vyij9pzJJWPb3ydukQ=
   </data>
   </layer>
  </group>
  <layer id="16" name="road" width="100" height="80">
   <data encoding="base64" compression="zlib">
-   eJzt2UFygyAARmHXnipH6Tl6FLthusdcoUcrjumEYYgYCvIr75thky5ieBYVhwEAAAAlfY51BvLU6kHLPPNYbkyCnVqcAyrnnBVuqTbUbbUs0WpLr3OeK9ZqEvvdSsfSgqGHFHpooYcWemhR6tHDPVUKPbSo9KDFqmWP3p7/9jAv5qTmM/MRz+LuWfe2d9zdKPfN/5PbQ30v5J1jmMbhR6XRO+vVWVqUONZYI+s+q3vUOtfz0mrsgy+N3HyZmsN9h7lij5RwbzWnz1nX8jMI14m/Tgt6HM/v4Tp8+H8r+e43NRb02O7R6jh6ptjju+MmKuclPVY2uMdq9T9CjyeFNYseT/TQQg8t9NBCDy300GAf++nufvdGj2PZyPtBvwM96rOJuY8NetQze+949uxxzw3nodcej8+j+90t9dbjS2TeX7l6D7teM0zr68JeV+8RrlX0aIseWsJrh7pgj+ByrHcvdT/B71N5T4mVoQOQxHoFAAAAAAAAAAAAAAAAAAAAINcvGJfsHA==
+   eJztnE2SgjAQRllzCo7iUTzHrLjD1CyMm9Ts41zBo8xRJg5SxpjwIwn9Qb5X1VWWJabpJwkkSFURQgghZOvoumpyhLEhvW9b5KPOE6qurnQ5n1w+cric68l+Xq/9G5jaZmz7S50ulJCnWNjPH9Y4nr029ZT21sAAu0QLdIZcpnB1jny3fb/NVfNYm5cN+Bgi5EpN3O8+fiI1sO+3Kftp5XxfrM09op0a2NdX4VwOKLlIQR9Y0AcWKD5O9vxWOee49CFbA+1d49CHXA38Y4M+1q/BqZsP+Q/fxbmwc1wX/VyHg3bqNBTmTXcm4oDHRoeO1GTCNfNkd27Y7a5j1+Ipjo05Odn2DstbTMO7PnLNhaTqp+bkoLo5UAhHeqA2ueenco4TS3OLODrmyfbB1PF8yZzz3LmwFOSYBw85Sh3uuFrSOOr/vt7xkztK8uHj9hPKmVuW9EQfXVycccL2qTp1Pz21H6WPVx+SedAHlo/vWioLebzxo0G4/ijZh3ntu1uJPOjjgaYPKOgDC/rAgj6woA8s6AMDc19bU8/3G7USuZTmwwTWNVXg/n36yIfrIFT7yNxqK5FrCT70vP+vHO9rZY1QrkX66Ou+5prlxFyL8nEGqXuMvfu4jR3qeU26lc5piL378Psq+pCFPrDwxw7UcaPHW6fcHea+T8hjuIvrg8ij6YGQUdhfEUIIIQQNd/2vv74q+Xl50mz5/xSfO7xGz+HDJPxf2lAE8s7SzteKvm17v7dQCX3ogOMth8T8sU74zKDeR7/GmJNYDbdODh9rrKHspf4+W/WxV+gDC/rAQHfPIGroA4P7PW9X914f5TzvYmz70Pl6/130MZ+xc+8l29PHfJY+y2bo2Qn0gQHHDyzoAwv6wII+sKAPLOgDC/rAgj6woA8s6ON9/gD3yrj0
   </data>
  </layer>
+<<<<<<< HEAD
+=======
+ <objectgroup id="15" name="Object Layer 1">
+  <object id="1" gid="2821" x="1433.9" y="1919.46" width="192" height="479.409" rotation="5.93588"/>
+  <object id="4" gid="2821" x="32.1485" y="1874.21" width="136.402" height="431.21" rotation="5.93588"/>
+  <object id="3" gid="2824" x="234.667" y="2240.67" width="300" height="128"/>
+ </objectgroup>
+ <layer id="17" name="stone-fence" width="100" height="80">
+  <data encoding="base64" compression="zlib">
+   eJzt0sEKgUEUBtDZ/3kBUawQxQpRrPBaHt23mZ2sJmWcU1+3ZnG7tzulAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC/bjS8fx8P5fnVQfholXssk1nuNU9a16p130UyzdyTzv7TMfsckm322yWta9W67z7ZZO51Z/d4ZJ97csl+16R1rVr3vSXnzH3q7B4AAAAAAAD8txcC/Cci
+  </data>
+ </layer>
+ <layer id="18" name="s-f" width="100" height="80">
+  <data encoding="base64" compression="zlib">
+   eJzt0bENAjEQRNHLL4YGgAaABoAGgDag/5gl3eiEZE4jvSc5tebb0wQAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8JvNPE3bee0VfO3qH/Z1Dv5jsVe91XvQex3r3lOd88D/GLl/DSN7LnXvtc7Nfyw2sude9z7qPP3HYuk96fu79J70/V16T/r+Lr0nfX+X3pO+v0vvSd/fpfek7+/Se9L3d+k96fu79J70/V16T/r+Lr0nfX+X3pO+v0vvSd/fpfek7+/Se/69/wMhWCay
+  </data>
+ </layer>
+ <objectgroup id="19" name="angkor">
+  <object id="11" gid="2827" x="880" y="2809" width="1380" height="783"/>
+ </objectgroup>
+>>>>>>> 95631dda4cf403f3c9b3fd9ddff97721786c0bca
 </map>

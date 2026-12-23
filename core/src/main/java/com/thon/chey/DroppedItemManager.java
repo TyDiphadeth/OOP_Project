@@ -15,12 +15,12 @@ import com.badlogic.gdx.utils.Disposable;
  */
 public class DroppedItemManager implements Disposable {
 
-    private static final int MAX_POOP_DROPS = 3;
+    private static final int MAX_POOP_DROPS = 5;
     private static final int MAX_MLU_SLA_DROPS = 10;
 
     private static final float POOP_FIRST_RUN_DELAY = 0.5f;
     private static final float POOP_RUN_INTERVAL = 1.0f;
-    private static final float MLU_SLA_DROP_DISTANCE = 60f;
+    private static final float MLU_SLA_DROP_DISTANCE = 200f;
 
     private static final float POOP_FALL_FRAME_DURATION = 0.11f;
     private static final float MLU_SLA_FALL_FRAME_DURATION = 0.07f;

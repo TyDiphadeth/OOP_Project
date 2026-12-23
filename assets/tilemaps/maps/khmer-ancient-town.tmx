@@ -9,7 +9,6 @@
  <tileset firstgid="2539" source="../tilesets/water.tsx"/>
  <tileset firstgid="2605" source="../tilesets/Grass and Path.tsx"/>
  <tileset firstgid="2665" source="../tilesets/tiles.tsx"/>
- <tileset firstgid="2821" source="../tilesets/bridge.tsx"/>
  <group id="10" name="water">
   <layer id="1" name="ground" width="100" height="80">
    <data encoding="base64" compression="zlib">
@@ -69,9 +68,4 @@
    eJzt2UFygyAARmHXnipH6Tl6FLthusdcoUcrjumEYYgYCvIr75thky5ieBYVhwEAAAAlfY51BvLU6kHLPPNYbkyCnVqcAyrnnBVuqTbUbbUs0WpLr3OeK9ZqEvvdSsfSgqGHFHpooYcWemhR6tHDPVUKPbSo9KDFqmWP3p7/9jAv5qTmM/MRz+LuWfe2d9zdKPfN/5PbQ30v5J1jmMbhR6XRO+vVWVqUONZYI+s+q3vUOtfz0mrsgy+N3HyZmsN9h7lij5RwbzWnz1nX8jMI14m/Tgt6HM/v4Tp8+H8r+e43NRb02O7R6jh6ptjju+MmKuclPVY2uMdq9T9CjyeFNYseT/TQQg8t9NBCDy300GAf++nufvdGj2PZyPtBvwM96rOJuY8NetQze+949uxxzw3nodcej8+j+90t9dbjS2TeX7l6D7teM0zr68JeV+8RrlX0aIseWsJrh7pgj+ByrHcvdT/B71N5T4mVoQOQxHoFAAAAAAAAAAAAAAAAAAAAINcvGJfsHA==
   </data>
  </layer>
- <objectgroup id="15" name="Object Layer 1">
-  <object id="1" gid="2821" x="1433.9" y="1919.46" width="192" height="479.409" rotation="5.93588"/>
-  <object id="4" gid="2821" x="32.1485" y="1874.21" width="136.402" height="431.21" rotation="5.93588"/>
-  <object id="3" gid="2824" x="234.667" y="2240.67" width="300" height="128"/>
- </objectgroup>
 </map>

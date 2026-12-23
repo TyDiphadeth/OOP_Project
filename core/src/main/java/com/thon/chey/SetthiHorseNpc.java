@@ -13,9 +13,8 @@ import com.badlogic.gdx.utils.Disposable;
  * NPC for Setthi riding a horse:
  *   1. Rides (run animation) from the top-left corner along the road to the fork ("separate way").
  *   2. Plays the stop animation while braking smoothly to a halt at the separate way.
- *   3. Loops the idle animation for 15 seconds.
- *   4. Plays the rise animation once.
- *   5. Rides (run animation) straight along the road to the bottom-right corner and exits.
+ *   3. Waits at the fork until the conversation is finished.
+ *   4. Plays the rise animation once, then rides out along the road.
  */
 public class SetthiHorseNpc implements SortedDrawable, Disposable {
 
@@ -42,8 +41,6 @@ public class SetthiHorseNpc implements SortedDrawable, Disposable {
 
     // Movement and timing
     private static final float RUN_SPEED = 120f;
-    private static final float IDLE_DURATION = 15f;
-
     // Animation speeds (seconds per frame)
     private static final float RUN_FRAME_DURATION = 0.09f;
     private static final float STOP_FRAME_DURATION = 0.11f;
@@ -140,9 +137,6 @@ public class SetthiHorseNpc implements SortedDrawable, Disposable {
                 updateStopping();
                 break;
             case IDLE:
-                if (stateTime >= IDLE_DURATION) {
-                    enterState(State.RISING);
-                }
                 break;
             case RISING:
                 if (riseAnim.isAnimationFinished(stateTime)) {
@@ -263,6 +257,12 @@ public class SetthiHorseNpc implements SortedDrawable, Disposable {
 
     public boolean hasPassedHalfway() {
         return passedHalfway;
+    }
+
+    public void startDeparture() {
+        if (state == State.IDLE) {
+            enterState(State.RISING);
+        }
     }
 
     public boolean hasStopped() {

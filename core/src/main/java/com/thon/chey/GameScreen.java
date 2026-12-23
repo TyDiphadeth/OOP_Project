@@ -17,8 +17,6 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 
-import java.util.Locale;
-
 /** The screen you reach after clicking NEW GAME: the map with Thon Chey on it. */
 public class GameScreen implements Screen {
 
@@ -32,6 +30,8 @@ public class GameScreen implements Screen {
     // How close Thon Chey needs to be to pick up a grounded horse poop or mlu-sla.
     private static final float PICKUP_RADIUS = 34f;
     private static final float COLLECTION_TIME_LIMIT = 60f;
+    private static final float SETTHI_DEPARTURE_DELAY = 3f;
+    private static final float CONTINUATION_START_Y_OFFSET = 64f;
     // Minimum area of the map the camera shows. Wider windows reveal more of the map.
     private static final float VIEW_W = 640f;
     private static final float VIEW_H = VIEW_W * 640f / 960f;
@@ -44,6 +44,7 @@ public class GameScreen implements Screen {
     // ======================================================================
 
     private final Main game;
+    private final boolean continuationMap;
     private final OrthographicCamera camera = new OrthographicCamera();
     private final ExtendViewport viewport = new ExtendViewport(VIEW_W, VIEW_H, camera);
     private final GameMap map;
@@ -62,19 +63,35 @@ public class GameScreen implements Screen {
     private boolean cameraLockedToPlayer = false;
     private boolean dialogueActive = false;
     private int dialogueIndex = 0;
+    private boolean endingStarted = false;
     private boolean collectionTimerStarted = false;
-    private boolean collectionComplete = false;
     private float collectionTimeRemaining = COLLECTION_TIME_LIMIT;
+    private float setthiDepartureTimer = 0f;
+    private boolean setthiDepartureStarted = false;
 
     public GameScreen(Main game) {
+        this(game, MAP_FILE, false);
+    }
+
+    private GameScreen(Main game, String mapFile, boolean continuationMap) {
         this.game = game;
-        this.map = new GameMap(MAP_FILE, game.batch);
-        this.player = new Player(START_X, START_Y);
+        this.continuationMap = continuationMap;
+        this.map = new GameMap(mapFile, game.batch);
+        float playerStartY = continuationMap
+                ? map.getHeight() - CONTINUATION_START_Y_OFFSET
+                : START_Y;
+        this.player = new Player(START_X, playerStartY);
         this.setthi = new SetthiHorseNpc();
         this.droppedItems = new DroppedItemManager();
         this.textFont = Fonts.load("fonts/button.ttf", 14, Color.WHITE, 1.5f, Color.BLACK);
         this.dialogueFont = Fonts.load("fonts/button.ttf", 22, Color.WHITE, 1.5f, Color.BLACK);
-        snapCameraTo(setthi.getX(), setthi.getY());
+        if (continuationMap) {
+            playerAppeared = true;
+            playerControllable = true;
+            snapCameraTo(player.getX(), player.getY());
+        } else {
+            snapCameraTo(setthi.getX(), setthi.getY());
+        }
     }
 
     @Override
@@ -89,12 +106,14 @@ public class GameScreen implements Screen {
             return;
         }
         advanceDialogue();
-        float elapsed = delta;
+        float elapsed = Math.max(0f, delta);
         delta = Math.min(delta, 1 / 30f);   // avoids a big jump if the window freezes for a moment
-        if (updateCollectionTimer(elapsed)) return;
 
         // 1) update NPC and reveal Thon Chey after Setthi stops at the separate way
-        setthi.update(delta);
+        if (!continuationMap) {
+            updateSetthiDeparture(delta);
+            setthi.update(delta);
+        }
         if (!playerAppeared && setthi.hasStopped()) {
             playerAppeared = true;
         }
@@ -120,6 +139,19 @@ public class GameScreen implements Screen {
             }
         }
 
+        if (!continuationMap && playerControllable && !dialogueActive) {
+            collectionTimerStarted = true;
+            collectionTimeRemaining = Math.max(0f, collectionTimeRemaining - elapsed);
+            if (hasReachedDestination()) {
+                showEnding();
+                return;
+            }
+            if (collectionTimeRemaining <= 0f) {
+                showLostRouteEnding();
+                return;
+            }
+        }
+
         // 3) update falling/grounded horse poop and mlu-sla, and handle pickup input (E or SPACE)
         droppedItems.update(delta, setthi, player, playerAppeared, map);
         nearestPickable = null;
@@ -129,11 +161,6 @@ public class GameScreen implements Screen {
                     && (Gdx.input.isKeyJustPressed(Input.Keys.E) || Gdx.input.isKeyJustPressed(Input.Keys.SPACE))) {
                 player.startPick(nearestPickable.getX(), nearestPickable.getGroundY());
                 droppedItems.collect(nearestPickable);
-                if (hasCollectedAllItems()) collectionComplete = true;
-                else if (hasCollectedOnlyMluSla()) {
-                    showEnding("Thon Chey collected only the Mlu-Sla. He remained Sethe's servant forever and never rose to a high position.");
-                    return;
-                }
                 nearestPickable = null;
             }
         }
@@ -144,41 +171,70 @@ public class GameScreen implements Screen {
         ScreenUtils.clear(0.05f, 0.07f, 0.05f, 1f);
         viewport.apply();
         extras.clear();
-        extras.add(setthi);
+        if (!continuationMap) extras.add(setthi);
         if (playerAppeared) extras.add(player);
         droppedItems.appendTo(extras);
         map.render(camera, extras);
         drawTexts();
     }
 
-    private boolean updateCollectionTimer(float elapsed) {
-        if (!playerControllable || dialogueActive || collectionComplete) return false;
-        collectionTimerStarted = true;
-        collectionTimeRemaining = Math.max(0f, collectionTimeRemaining - elapsed);
-        if (collectionTimeRemaining > 0f) return false;
-        if (hasCollectedAllItems()) {
-            collectionComplete = true;
-            return false;
-        }
-
-        showEnding("Thon Chey lost the route and could not find his way home.");
-        return true;
+    private boolean hasReachedDestination() {
+        return player.getY() <= 0f
+                && player.getX() + player.getBounds().width >= map.getWidth();
     }
 
-    private void showEnding(String ending) {
+    private void updateSetthiDeparture(float delta) {
+        if (!playerControllable || dialogueActive || setthiDepartureStarted) return;
+        setthiDepartureTimer += delta;
+        if (setthiDepartureTimer >= SETTHI_DEPARTURE_DELAY) {
+            setthiDepartureStarted = true;
+            setthi.startDeparture();
+        }
+    }
+
+    private void showLostRouteEnding() {
+        if (endingStarted) return;
+        endingStarted = true;
         game.switchScreen(new CutsceneScreen(
                 () -> game.switchScreen(new MainMenuScreen(game)))
-                .addSlide("cutscene/blackscreen.png", ending));
+                .addSlide("cutscene/blackscreen.png",
+                        "Thon Chey lost the route and could not find his way home."));
     }
 
-    private boolean hasCollectedAllItems() {
-        return droppedItems.getPickedPoopCount() >= droppedItems.getMaxPoopDrops()
-                && droppedItems.getPickedMluSlaCount() >= droppedItems.getMaxMluSlaDrops();
-    }
+    private void showEnding() {
+        if (endingStarted) return;
+        endingStarted = true;
 
-    private boolean hasCollectedOnlyMluSla() {
-        return droppedItems.getPickedPoopCount() == 0
-                && droppedItems.getPickedMluSlaCount() >= droppedItems.getMaxMluSlaDrops();
+        boolean collectedMluSla = droppedItems.getPickedMluSlaCount() > 0;
+        boolean collectedPoop = droppedItems.getPickedPoopCount() > 0;
+        Runnable onEndingFinished = collectedMluSla && collectedPoop
+                ? () -> game.switchScreen(new GameScreen(game,
+                        "tilemaps/maps/khmer-ancient-town.tmx", true))
+                : () -> game.switchScreen(new MainMenuScreen(game));
+        CutsceneScreen ending = new CutsceneScreen(onEndingFinished);
+
+        if (collectedMluSla && collectedPoop) {
+            ending.addSlide("cutscene/scene1/bothitems/p1.jpg", "Setthi arrives at the meeting place.")
+                    .addSlide("cutscene/scene1/bothitems/p1.jpg", "Setthi sits with the ministers and says, \"Last time, I came with empty hands. This time, I won't disappoint you.\"")
+                    .addSlide("cutscene/scene1/bothitems/p2.jpg", "Setthi calls Thon Chey to bring his Mlu-Sla bag.")
+                    .addSlide("cutscene/scene1/bothitems/p3.jpg", "The bag is opened. Horse poop is mixed in with the Mlu-Sla.")
+                    .addSlide("cutscene/scene1/bothitems/p4.jpg", "Setthi is embarrassed in front of the other ministers.");
+        } else if (collectedMluSla) {
+            ending.addSlide("cutscene/blackscreen.png", "Setthi arrives at the meeting place.")
+                    .addSlide("cutscene/blackscreen.png", "Setthi sits with the ministers and says, \"Last time, I came with empty hands. This time, I won't disappoint you.\"")
+                    .addSlide("cutscene/blackscreen.png", "Setthi calls Thon Chey to bring his Mlu-Sla bag.")
+                    .addSlide("cutscene/blackscreen.png", "The bag contains only Mlu-Sla. There is no horse poop.")
+                    .addSlide("cutscene/blackscreen.png", "Setthi praises Thon Chey: \"Good kid! Next time, follow me here again.\"");
+        } else if (collectedPoop) {
+            ending.addSlide("cutscene/blackscreen.png", "Setthi arrives at the meeting place and asks Thon Chey for the bag.")
+                    .addSlide("cutscene/blackscreen.png", "The bag contains only horse poop. There is no Mlu-Sla.")
+                    .addSlide("cutscene/blackscreen.png", "Setthi blames Thon Chey for the empty-handed meeting.");
+        } else {
+            ending.addSlide("cutscene/blackscreen.png", "Setthi reaches the meeting place, but Thon Chey has brought nothing.")
+                    .addSlide("cutscene/blackscreen.png", "Game over! You have to take something.");
+        }
+
+        game.switchScreen(ending);
     }
 
     private void advanceDialogue() {
@@ -248,11 +304,8 @@ public class GameScreen implements Screen {
             float camTop = camera.position.y + viewport.getWorldHeight() / 2f;
             String hud = "Mlu-Sla: " + droppedItems.getPickedMluSlaCount()
                     + "   Horse Poop: " + droppedItems.getPickedPoopCount();
-            if (collectionComplete) {
-                hud += "   All items collected!";
-            } else if (collectionTimerStarted) {
-                int seconds = (int) Math.ceil(collectionTimeRemaining);
-                hud += String.format(Locale.ROOT, "   Time: %02d:%02d", seconds / 60, seconds % 60);
+            if (collectionTimerStarted) {
+                hud += "   Time: " + (int) Math.ceil(collectionTimeRemaining) + "s";
             }
             layout.setText(textFont, hud);
             textFont.draw(game.batch, layout, camRight - layout.width - 12f, camTop - 10f);

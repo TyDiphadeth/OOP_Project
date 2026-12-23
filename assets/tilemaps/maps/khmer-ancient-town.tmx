@@ -1,8 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="100" height="80" tilewidth="32" tileheight="32" infinite="0" nextlayerid="2" nextobjectid="1">
- <layer id="1" name="Tile Layer 1" width="100" height="80">
-  <data encoding="base64" compression="zlib">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="100" height="80" tilewidth="32" tileheight="32" infinite="0" nextlayerid="17" nextobjectid="5">
+ <tileset firstgid="1" source="../tilesets/land.tsx"/>
+ <tileset firstgid="67" source="../tilesets/base.tsx"/>
+ <tileset firstgid="133" source="../tilesets/waving.tsx"/>
+ <tileset firstgid="1669" source="../tilesets/river_east.tsx"/>
+ <tileset firstgid="2101" source="../tilesets/sruff.tsx"/>
+ <tileset firstgid="2107" source="../tilesets/river_bend_es.tsx"/>
+ <tileset firstgid="2539" source="../tilesets/water.tsx"/>
+ <tileset firstgid="2605" source="../tilesets/Grass and Path.tsx"/>
+ <tileset firstgid="2665" source="../tilesets/tiles.tsx"/>
+ <tileset firstgid="2821" source="../tilesets/bridge.tsx"/>
+ <group id="10" name="water">
+  <layer id="1" name="ground" width="100" height="80">
+   <data encoding="base64" compression="zlib">
+   eJztwwENAAAMw6Bamn9zvxBIWDVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVXVf30X+4w=
+  </data>
+  </layer>
+  <layer id="2" name="sea" width="100" height="80">
+   <data encoding="base64" compression="zlib">
+   eJztnE2SmzAQhXU3xuY/Nd4OG1cWORdHydFiErV5NBJGMFgi9b6qrhnbLEw/q/8k2xgSmy9j+g9j7oPFfi9kokcf+72QUY8L9UgC0eNKPZJA9MipRxIwn6cF9UgL6pEW1CMdfhnqkRLUIy2oR1pQj7SgHmmBemSx3wyhHolBPdKgM+b3zdrPh1GPuNwgh/94PKYecUE9xGrO298GxqfBPscY9dSloR5vw7UeUI9hr7alHm/jBjXUkpH3QD3SAuMV9YgP9UgL6pEW1CMtqEc6dND/UY/4rF0b1ON49NoY+nDqEQ+1Nha1oB7H0qm54ZIO7b/X+3jv9v8nJG8Mxu/jHIdaGy+1YLw6ltC8QT2OxerRZ+Nf6hEJiFV9NtpLLQrmj0OQtbFiXfRYW3F9fD+4NkJzecX18W1003MKokU/9OPXFb3HcB3Pl+yjc5wXUTWVaOHVo7TnGIbreL5kH74zI3BupM8dWuRQd1VWj5znS3bhmIWIj+8h9S3WVpyXbMfR7z31CNWC85L9wPmd3mUr692J8fdLtgPro3dZiA6tra34+yXbwNxxsbUq2tZ4xd8vCUfv913t51psiw6Fra04L1lP5+kzcluraiuslfZxaWvb2vo+s/9X9rXM/o19n2dB9xpSSxXg+0LpIBoUoEUDejSgifQise/zLIgej5j0tw6SmUgJvi+VDqJBqbQQPVrQRNZL7Ps8C6jHdczbT79rq0GDSmlRgx6iyYfhvCQEjFc51LW1xxrQoFa+b2A9yPP8Pk4YqEdhc/QFfJuBr3EttI7Hrbpe5omcl6znUV/1n5AzCjOZ3T5N/I21ln6cq2vldc5LwpDv7UuNinHLNTORWqs18/orczzHeUkY+LsvFfgQ6q2J+Wov7DfQOC8JA2NWDT68mvnMZDBf7VUZd23GeUk4skYa8GFupjMTMV/thf0GGucl4WDMEh8Wxj0zaRZM12ON4bxkCxizxIelcc9MdI2r6139HOcl25A1Ij6sjDtn6/yuZvKzfMN5yTZ0zKqNO2drf6u5/CzfcF6yDR2zZCaoTftb94OZmfeNse/trGDMwrkUmm9PpDBjD6nzTez7OisYs+Szrc23J1JCDhGTHjH2fZ0VjFn4+cY9P9+eSGXjF85aZE8q9n2dGVkj4m/Yy7gv7YnUKoegxb6nM/OlfI+5xNeT+85picW+pzMjeuAeFPZ7r3yvexLOd/eBsyy957TG97on4Xx3H7rmbT0+9/le9ySc7+4D9WgWfO7zve5JON/dh14fPp/7fK97Es5394H5vF3wuc/3uifhfHcfmM/bBZ/7fK97Es5396Hjlc/nPt/jOS2x2Pd0ZlCPesHnPt+7zmX9AfeWjLU=
+  </data>
+  </layer>
+  <layer id="13" name="dirt" width="100" height="80">
+   <data encoding="base64" compression="zlib">
+   eJztnFuOgzAMRflmFbO07osfNgDdAkvpUoaIRo0yTqDqw3fIOVI0agHb5GLj0E67Dr7N0HeXqe9+vOOAB/OqiXcM8AA9tEAPLdBDC/TQAj20QA8t0EML9NACPbRADx2GvuuuvXcUECE3tEAPHahVWpAbOpAb/gQN5vtAC3+oT1qghxbooQV6aIEeWqCHFuihBXpogR5aoIc/PCPRgpzQIvw/wRVNpCBHdOBzDi3IDS3QQwv00GBgzeEOaz8tqE0aUJu0IC90YL2nA1poQZ3Sgdx4EHt85xguX/ARdB9L24ed7el+84FxxFbNrnW85XvPT+m8rPe/3duufsbS/F23Me7Nw9FYa76secjtTsa+1nVb81M7r2BrHbdaDApY5/fuOHMfNfvpvq/EYfl8l20AAAAA8Gft6ZZpG6HHW+Lrd/pIbb9qP9pKbeSxW+diHadK+D7dkMQ5bGuiQ3OXz3U+pu3vLT0mX79ZNiy/07Z+W/IY89jT1/P228PmcZ+6/j5J7ZlNep4l8vmJ76XzYdmw5m3P11H/R3yp6nT/bevF2jY/+SzqvxF1UtOllCNn1yOi9pmHFc+RWnUWajXCA0uPVnIjopIj4XnzhB4yerReqyLKerSWGwEVPax72byt30afiHxQuqfn10aLegRUNLH08InEH++6ZfVX6KHlv2U9vGtWod99+ntUZ8IzR0rXQ8s54l2zSj2vTzT+eOuRx9Di+jzFW4+8x2o5NwLO9w/63QzPHsvy3Xp/FfDMEdYgf1HTo/Uc+ZQevxP6d6A=
+  </data>
+  </layer>
+  <layer id="8" name="river" width="100" height="80">
+   <data encoding="base64" compression="zlib">
+   eJzt1lFqAjEUBdB8FZcx+2sXMT/qKqqzlCytr8yfyNSv5FLPgcBFhQRevKQ1AAAAAAAAAAAAAAAAAAAAAAAAABJcP9p6qXWuJR/nEfO41z63Wt+15ONsHnPz42fmMS8/+848svKgefTar9d+XT7OI+ZR74de74de74d+lD9PrX3ta628/vX7/5hHzONVdaal7slS92Srs22zz/Pu6p4s930m28U8pjvv/43fmWxX85hOX2XRV1n0VRZ9lUVfZdFXWfRVFn2VRV9l0VdZ9FUWfZVFX2XRV1n0VRZ9lUVfZdFXWfRVFn01xg+9pMUl
+  </data>
+  </layer>
+  <layer id="9" name="sea2" width="100" height="80">
+   <data encoding="base64" compression="zlib">
+   eJzt0aERACAQA8FY+m+AOlFIPOYjdiu4mUsAAAAAAAAAAAAAAAAAAAAAAAAAAP6clT3dwONHFz+6+NHFDwAAAAAAAAAAgG4XT5sIMA==
+  </data>
+  </layer>
+  <layer id="3" name="wave" width="100" height="80">
+   <data encoding="base64" compression="zlib">
+   eJzt2sGJwgAURdFEsDT7sBn7SClu0pfJIqAFyL+Lc2D2gcv7MTDLwrR9+gH4oUeLHi16tOjRokeLHi16tOjRokeLHi16tOjRokeLHi16tOgx73Vb3keH7bEuz/tt+mmwiRY9Zp336bxN158bNcseWvRo0aNFjxY9WvRo0aNFj47zW9D3X4dtdNhGi2102EaLbXTYRotttOjR4Va12EaHbTRc/0+lxZyrgQ4N3hMd3hMtttGiR4seHd4dHVo0+N5r8b5o0aNFjxY9WvRoOX5fbfs6/RR8s5EWPVrcrB4badGjxc3qsZEWPVrcrB4badGjxc3qsZEWPVr0aNGjRY8WPVr0aNGjRY8WPVr+0eMDSoFUaA==
+  </data>
+  </layer>
+  <layer id="4" name="wave1" width="100" height="80">
+   <data encoding="base64" compression="zlib">
+   eJzt2sEJwkAURdHR/ovIJn2kGfswWYhagPwLngPuA5c3k4BrMe0x/QB80aNFjxY9WvRo0aNFjxY9WvRo0aNFjxY9WvRo0aNFjxY9WvSYt9/XcXbYrt9+W8f08/w7m2jRY9bn+eSMmmcPLXq06NGiR4seLXq06NGiR8f1Lej7r8M2OmyjxTY6bKPFNjpso8U2WvTocFa12EaHbTS8/q+gxRz/aWtxT3S4J1pso0WPFj063B0dWjT43mtxX7To0aJHix4terSc71fXu9U2/Ry82UiLHi3OrB4badGjxZnVYyMterQ4s3pspEWPFmdWj4206NGiR4seLXq06NGiR4seLXq06NHyix5PSqR4Ng==
+  </data>
+  </layer>
+  <layer id="5" name="wave2" width="100" height="80">
+   <data encoding="base64" compression="zlib">
+   eJzt2sEJwkAURdEBtfT0kVLc2JfJQkwD8i94DrgPXN5MAq7FtNdt+gm40qNFjxY9WvRo0aNFjxY9WvRo0aNFjxY9WvRo0aNFjxY9WvSYtz3W8+iwn7/tvp7Tz/PvbKJFj1nX88kZNc8eWvRo0aNFjxY9WvRo0aNFj47zW9D3X4dtdNhGi2102EaLbXTYRotttOjR4axqsY0O22j4/F9Bizn+09binuhwT7TYRoseLXp0uDs6tGjwvdfivmjRo0WPFj1a9Gg53q/Od6t9+jn4spEWPVqcWT020qJHizOrx0Za9GhxZvXYSIseLc6sHhtp0aNFjxY9WvRo0aNFjxY9WvRo0aPlFz3eVsBr+g==
+  </data>
+  </layer>
+  <layer id="6" name="wet-sand" width="100" height="80">
+   <data encoding="base64" compression="zlib">
    eJztwTEBAAAAwqD1T+1hDaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbn0AAAE=
   </data>
+  </layer>
+ </group>
+ <group id="11" name="ground">
+  <layer id="12" name="grass" width="100" height="80">
+   <data encoding="base64" compression="zlib">
+   eJztml1SwjAUhX12Fd2APCtPCD6ia3B0IyyFpbAUluINpU7mettGSnJPm3NmvsFCmr+v6d+4fnx4WJOiDMW7b7VCH1jQBxb0gQV9YEEfWNAHFvSBBX1gQR9Y0AcW9IHDULz7ViP0gQV94DAW7/7VBn3gkBLvPi6d/8a7v0uHPrCgDyzoAwv6wII+sKAPLOgDC/rAgj6woA9/psS770uEPrCgDzzoAweuDyzoAwv6wII+MLhHvMcwd+4d7/HMHfrAIFe8xzVX6AOHnPEe29zIHe/xzQ36wKFEvMc4J0rkTdpZDfRBfjsM/R6XC3WNYdX1MlDvk7CLkO3DWJm+cnofq4x1nJbOdmD+5LfDtmceYweh3NS2dBtPRr1bY75l+9NqRzuK6calnXTxcpEaax5THdzaxlD9WzW3U9qMPTEMwzAMwzDLitzjbV5bTuHvbvuebXzI88Gurf+CbJ+n1hXXEdcfvlfbej/ohGeer5bf56Kv9l48yY2ea02YH/k8xs9c+vnNqsNyFsqtrnWFPr63dZ1WUf3fMo7vqC0pc4z3k8/GaAsmY+9BpL9N377xOAfeo5x0mZWaD6sOXcYqZ71n0d9d29+M9PGPo/3jZXzFM+ZDjsNz3xrRx/3S6DyV9JLSr741snQfHbJWjug+Us5VSyGsk1Jr5FYftayNaA4+EXzI9eP4ahwb9OHjo/Zz1Rx81LY2kHxY97s1+ih1TU88NprafZRyQh//I/d5a6x96/6KPvx8WNfzZ4B58SL3OesWH9KfJuV/spZKzjUy1nbf+0Ses3x89DmhDz8f1z403T7X5/ON97zU6kPfY+3Fjfec1OrDut+t3UfOe6wEH3+uHbXfXwVyrZHEthu9X83Xc0Qfta+RXD5+AMYIhVI=
+  </data>
+  </layer>
+ </group>
+ <layer id="16" name="road" width="100" height="80">
+  <data encoding="base64" compression="zlib">
+   eJzt2UFygyAARmHXnipH6Tl6FLthusdcoUcrjumEYYgYCvIr75thky5ieBYVhwEAAAAlfY51BvLU6kHLPPNYbkyCnVqcAyrnnBVuqTbUbbUs0WpLr3OeK9ZqEvvdSsfSgqGHFHpooYcWemhR6tHDPVUKPbSo9KDFqmWP3p7/9jAv5qTmM/MRz+LuWfe2d9zdKPfN/5PbQ30v5J1jmMbhR6XRO+vVWVqUONZYI+s+q3vUOtfz0mrsgy+N3HyZmsN9h7lij5RwbzWnz1nX8jMI14m/Tgt6HM/v4Tp8+H8r+e43NRb02O7R6jh6ptjju+MmKuclPVY2uMdq9T9CjyeFNYseT/TQQg8t9NBCDy300GAf++nufvdGj2PZyPtBvwM96rOJuY8NetQze+949uxxzw3nodcej8+j+90t9dbjS2TeX7l6D7teM0zr68JeV+8RrlX0aIseWsJrh7pgj+ByrHcvdT/B71N5T4mVoQOQxHoFAAAAAAAAAAAAAAAAAAAAINcvGJfsHA==
+  </data>
  </layer>
+ <objectgroup id="15" name="Object Layer 1">
+  <object id="1" gid="2821" x="1433.9" y="1919.46" width="192" height="479.409" rotation="5.93588"/>
+  <object id="4" gid="2821" x="32.1485" y="1874.21" width="136.402" height="431.21" rotation="5.93588"/>
+  <object id="3" gid="2824" x="234.667" y="2240.67" width="300" height="128"/>
+ </objectgroup>
 </map>

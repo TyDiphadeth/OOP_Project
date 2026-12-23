@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tileset version="1.10" tiledversion="1.12.2" name="river_bend_es" tilewidth="32" tileheight="32" tilecount="432" columns="24">
+ <image source="images/town/river_bend_es.png" width="768" height="576"/>
+ <tile id="48">
+  <animation>
+   <frame tileid="48" duration="100"/>
+   <frame tileid="51" duration="100"/>
+   <frame tileid="54" duration="100"/>
+   <frame tileid="57" duration="100"/>
+   <frame tileid="60" duration="100"/>
+   <frame tileid="63" duration="100"/>
+   <frame tileid="66" duration="100"/>
+   <frame tileid="69" duration="100"/>
+   <frame tileid="120" duration="100"/>
+   <frame tileid="123" duration="100"/>
+   <frame tileid="126" duration="100"/>
+   <frame tileid="129" duration="100"/>
+   <frame tileid="132" duration="100"/>
+   <frame tileid="135" duration="100"/>
+   <frame tileid="138" duration="100"/>
+   <frame tileid="141" duration="100"/>
+   <frame tileid="192" duration="100"/>
+   <frame tileid="195" duration="100"/>
+   <frame tileid="198" duration="100"/>
+   <frame tileid="201" duration="100"/>
+   <frame tileid="204" duration="100"/>
+   <frame tileid="207" duration="100"/>
+   <frame tileid="210" duration="100"/>
+   <frame tileid="213" duration="100"/>
+   <frame tileid="264" duration="100"/>
+   <frame tileid="267" duration="100"/>
+   <frame tileid="270" duration="100"/>
+   <frame tileid="273" duration="100"/>
+   <frame tileid="276" duration="100"/>
+   <frame tileid="279" duration="100"/>
+   <frame tileid="282" duration="100"/>
+   <frame tileid="285" duration="100"/>
+   <frame tileid="336" duration="100"/>
+   <frame tileid="339" duration="100"/>
+   <frame tileid="342" duration="100"/>
+   <frame tileid="345" duration="100"/>
+   <frame tileid="348" duration="100"/>
+   <frame tileid="351" duration="100"/>
+   <frame tileid="354" duration="100"/>
+   <frame tileid="357" duration="100"/>
+   <frame tileid="408" duration="100"/>
+   <frame tileid="411" duration="100"/>
+   <frame tileid="414" duration="100"/>
+   <frame tileid="417" duration="100"/>
+   <frame tileid="420" duration="100"/>
+   <frame tileid="423" duration="100"/>
+   <frame tileid="426" duration="100"/>
+   <frame tileid="429" duration="100"/>
+  </animation>
+ </tile>
+ <tile id="49">
+  <animation>
+   <frame tileid="49" duration="100"/>
+   <frame tileid="52" duration="100"/>
+   <frame tileid="55" duration="100"/>
+   <frame tileid="58" duration="100"/>
+   <frame tileid="61" duration="100"/>
+   <frame tileid="64" duration="100"/>
+   <frame tileid="67" duration="100"/>
+   <frame tileid="70" duration="100"/>
+   <frame tileid="121" duration="100"/>
+   <frame tileid="124" duration="100"/>
+   <frame tileid="127" duration="100"/>
+   <frame tileid="130" duration="100"/>
+   <frame tileid="133" duration="100"/>
+   <frame tileid="136" duration="100"/>
+   <frame tileid="139" duration="100"/>
+   <frame tileid="142" duration="100"/>
+   <frame tileid="193" duration="100"/>
+   <frame tileid="196" duration="100"/>
+   <frame tileid="199" duration="100"/>
+   <frame tileid="202" duration="100"/>
+   <frame tileid="205" duration="100"/>
+   <frame tileid="208" duration="100"/>
+   <frame tileid="211" duration="100"/>
+   <frame tileid="214" duration="100"/>
+   <frame tileid="265" duration="100"/>
+   <frame tileid="268" duration="100"/>
+   <frame tileid="271" duration="100"/>
+   <frame tileid="274" duration="100"/>
+   <frame tileid="277" duration="100"/>
+   <frame tileid="280" duration="100"/>
+   <frame tileid="283" duration="100"/>
+   <frame tileid="286" duration="100"/>
+   <frame tileid="337" duration="100"/>
+   <frame tileid="340" duration="100"/>
+   <frame tileid="343" duration="100"/>
+   <frame tileid="346" duration="100"/>
+   <frame tileid="349" duration="100"/>
+   <frame tileid="352" duration="100"/>
+   <frame tileid="355" duration="100"/>
+   <frame tileid="358" duration="100"/>
+   <frame tileid="409" duration="100"/>
+   <frame tileid="412" duration="100"/>
+   <frame tileid="415" duration="100"/>
+   <frame tileid="418" duration="100"/>
+   <frame tileid="421" duration="100"/>
+   <frame tileid="424" duration="100"/>
+   <frame tileid="427" duration="100"/>
+   <frame tileid="430" duration="100"/>
+  </animation>
+ </tile>
+ <tile id="50">
+  <animation>
+   <frame tileid="50" duration="100"/>
+   <frame tileid="53" duration="100"/>
+   <frame tileid="56" duration="100"/>
+   <frame tileid="59" duration="100"/>
+   <frame tileid="62" duration="100"/>
+   <frame tileid="65" duration="100"/>
+   <frame tileid="68" duration="100"/>
+   <frame tileid="71" duration="100"/>
+   <frame tileid="122" duration="100"/>
+   <frame tileid="125" duration="100"/>
+   <frame tileid="128" duration="100"/>
+   <frame tileid="131" duration="100"/>
+   <frame tileid="134" duration="100"/>
+   <frame tileid="137" duration="100"/>
+   <frame tileid="140" duration="100"/>
+   <frame tileid="143" duration="100"/>
+   <frame tileid="194" duration="100"/>
+   <frame tileid="197" duration="100"/>
+   <frame tileid="200" duration="100"/>
+   <frame tileid="203" duration="100"/>
+   <frame tileid="206" duration="100"/>
+   <frame tileid="209" duration="100"/>
+   <frame tileid="212" duration="100"/>
+   <frame tileid="215" duration="100"/>
+   <frame tileid="266" duration="100"/>
+   <frame tileid="269" duration="100"/>
+   <frame tileid="272" duration="100"/>
+   <frame tileid="275" duration="100"/>
+   <frame tileid="278" duration="100"/>
+   <frame tileid="281" duration="100"/>
+   <frame tileid="284" duration="100"/>
+   <frame tileid="287" duration="100"/>
+   <frame tileid="338" duration="100"/>
+   <frame tileid="341" duration="100"/>
+   <frame tileid="344" duration="100"/>
+   <frame tileid="347" duration="100"/>
+   <frame tileid="350" duration="100"/>
+   <frame tileid="353" duration="100"/>
+   <frame tileid="356" duration="100"/>
+   <frame tileid="359" duration="100"/>
+   <frame tileid="410" duration="100"/>
+   <frame tileid="413" duration="100"/>
+   <frame tileid="416" duration="100"/>
+   <frame tileid="419" duration="100"/>
+   <frame tileid="422" duration="100"/>
+   <frame tileid="425" duration="100"/>
+   <frame tileid="428" duration="100"/>
+   <frame tileid="431" duration="100"/>
+  </animation>
+ </tile>
+</tileset>

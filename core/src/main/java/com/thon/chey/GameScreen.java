@@ -224,7 +224,8 @@ public class GameScreen implements Screen {
                     .addSlide("cutscene/blackscreen.png", "Setthi sits with the ministers and says, \"Last time, I came with empty hands. This time, I won't disappoint you.\"")
                     .addSlide("cutscene/blackscreen.png", "Setthi calls Thon Chey to bring his Mlu-Sla bag.")
                     .addSlide("cutscene/blackscreen.png", "The bag contains only Mlu-Sla. There is no horse poop.")
-                    .addSlide("cutscene/blackscreen.png", "Setthi praises Thon Chey: \"Good kid! Next time, follow me here again.\"");
+                    .addSlide("cutscene/blackscreen.png", "Setthi praises Thon Chey: \"Good kid! Next time, follow me here again.\"")
+                    .addSlide("cutscene/blackscreen.png", "Thon Chey stayed as the servant forever...");
         } else if (collectedPoop) {
             ending.addSlide("cutscene/blackscreen.png", "Setthi arrives at the meeting place and asks Thon Chey for the bag.")
                     .addSlide("cutscene/blackscreen.png", "The bag contains only horse poop. There is no Mlu-Sla.")

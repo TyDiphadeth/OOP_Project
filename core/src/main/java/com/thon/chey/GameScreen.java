@@ -29,7 +29,7 @@ public class GameScreen implements Screen {
     private static final float INTRO_RUN_DISTANCE = 120f;
     // How close Thon Chey needs to be to pick up a grounded horse poop or mlu-sla.
     private static final float PICKUP_RADIUS = 34f;
-    private static final float COLLECTION_TIME_LIMIT = 60f;
+    private static final float COLLECTION_TIME_LIMIT = 30f;
     private static final float SETTHI_DEPARTURE_DELAY = 3f;
     private static final float CONTINUATION_START_Y_OFFSET = 64f;
     // Minimum area of the map the camera shows. Wider windows reveal more of the map.

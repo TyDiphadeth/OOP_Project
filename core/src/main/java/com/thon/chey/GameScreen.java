@@ -29,7 +29,7 @@ public class GameScreen implements Screen {
     private static final float INTRO_RUN_DISTANCE = 120f;
     // How close Thon Chey needs to be to pick up a grounded horse poop or mlu-sla.
     private static final float PICKUP_RADIUS = 34f;
-    private static final float COLLECTION_TIME_LIMIT = 60f;
+    private static final float COLLECTION_TIME_LIMIT = 30f;
     private static final float SETTHI_DEPARTURE_DELAY = 3f;
     private static final float CONTINUATION_START_Y_OFFSET = 64f;
     // Minimum area of the map the camera shows. Wider windows reveal more of the map.
@@ -224,7 +224,8 @@ public class GameScreen implements Screen {
                     .addSlide("cutscene/blackscreen.png", "Setthi sits with the ministers and says, \"Last time, I came with empty hands. This time, I won't disappoint you.\"")
                     .addSlide("cutscene/blackscreen.png", "Setthi calls Thon Chey to bring his Mlu-Sla bag.")
                     .addSlide("cutscene/blackscreen.png", "The bag contains only Mlu-Sla. There is no horse poop.")
-                    .addSlide("cutscene/blackscreen.png", "Setthi praises Thon Chey: \"Good kid! Next time, follow me here again.\"");
+                    .addSlide("cutscene/blackscreen.png", "Setthi praises Thon Chey: \"Good kid! Next time, follow me here again.\"")
+                    .addSlide("cutscene/blackscreen.png", "Thon Chey stayed as the servant forever...");
         } else if (collectedPoop) {
             ending.addSlide("cutscene/blackscreen.png", "Setthi arrives at the meeting place and asks Thon Chey for the bag.")
                     .addSlide("cutscene/blackscreen.png", "The bag contains only horse poop. There is no Mlu-Sla.")

@@ -9,11 +9,8 @@
  <tileset firstgid="2539" source="../tilesets/water.tsx"/>
  <tileset firstgid="2605" source="../tilesets/Grass and Path.tsx"/>
  <tileset firstgid="2665" source="../tilesets/tiles.tsx"/>
-<<<<<<< HEAD
-=======
  <tileset firstgid="2821" source="../tilesets/bridge.tsx"/>
  <tileset firstgid="2828" source="../tilesets/stone-fence.tsx"/>
->>>>>>> 95631dda4cf403f3c9b3fd9ddff97721786c0bca
  <group id="10" name="water">
   <layer id="1" name="ground" width="100" height="80">
    <data encoding="base64" compression="zlib">
@@ -73,8 +70,6 @@
    eJztnE2SgjAQRllzCo7iUTzHrLjD1CyMm9Ts41zBo8xRJg5SxpjwIwn9Qb5X1VWWJabpJwkkSFURQgghZOvoumpyhLEhvW9b5KPOE6qurnQ5n1w+cric68l+Xq/9G5jaZmz7S50ulJCnWNjPH9Y4nr029ZT21sAAu0QLdIZcpnB1jny3fb/NVfNYm5cN+Bgi5EpN3O8+fiI1sO+3Kftp5XxfrM09op0a2NdX4VwOKLlIQR9Y0AcWKD5O9vxWOee49CFbA+1d49CHXA38Y4M+1q/BqZsP+Q/fxbmwc1wX/VyHg3bqNBTmTXcm4oDHRoeO1GTCNfNkd27Y7a5j1+Ipjo05Odn2DstbTMO7PnLNhaTqp+bkoLo5UAhHeqA2ueenco4TS3OLODrmyfbB1PF8yZzz3LmwFOSYBw85Sh3uuFrSOOr/vt7xkztK8uHj9hPKmVuW9EQfXVycccL2qTp1Pz21H6WPVx+SedAHlo/vWioLebzxo0G4/ijZh3ntu1uJPOjjgaYPKOgDC/rAgj6woA8s6AMDc19bU8/3G7USuZTmwwTWNVXg/n36yIfrIFT7yNxqK5FrCT70vP+vHO9rZY1QrkX66Ou+5prlxFyL8nEGqXuMvfu4jR3qeU26lc5piL378Psq+pCFPrDwxw7UcaPHW6fcHea+T8hjuIvrg8ij6YGQUdhfEUIIIQQNd/2vv74q+Xl50mz5/xSfO7xGz+HDJPxf2lAE8s7SzteKvm17v7dQCX3ogOMth8T8sU74zKDeR7/GmJNYDbdODh9rrKHspf4+W/WxV+gDC/rAQHfPIGroA4P7PW9X914f5TzvYmz70Pl6/130MZ+xc+8l29PHfJY+y2bo2Qn0gQHHDyzoAwv6wII+sKAPLOgDC/rAgj6woA8s6ON9/gD3yrj0
   </data>
  </layer>
-<<<<<<< HEAD
-=======
  <objectgroup id="15" name="Object Layer 1">
   <object id="1" gid="2821" x="1433.9" y="1919.46" width="192" height="479.409" rotation="5.93588"/>
   <object id="4" gid="2821" x="32.1485" y="1874.21" width="136.402" height="431.21" rotation="5.93588"/>
@@ -93,5 +88,4 @@
  <objectgroup id="19" name="angkor">
   <object id="11" gid="2827" x="880" y="2809" width="1380" height="783"/>
  </objectgroup>
->>>>>>> 95631dda4cf403f3c9b3fd9ddff97721786c0bca
 </map>

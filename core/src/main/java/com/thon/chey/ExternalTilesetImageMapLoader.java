@@ -1,13 +1,18 @@
 package com.thon.chey;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.maps.ImageResolver;
+import com.badlogic.gdx.maps.MapObjects;
+import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TiledMapTileSet;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.XmlReader.Element;
 
 final class ExternalTilesetImageMapLoader extends TmxMapLoader {
+
+    private static final int TILE_ID_MASK = 0x1FFFFFFF;
 
     @Override
     protected void addStaticTiles(FileHandle tmxFile, ImageResolver imageResolver, TiledMapTileSet tileSet,
@@ -30,5 +35,18 @@ final class ExternalTilesetImageMapLoader extends TmxMapLoader {
             int tileId = firstgid + tileElement.getIntAttribute("id");
             addStaticTiledMapTile(tileSet, imageResolver.getImage(tileImage.path()), tileId, offsetX, offsetY);
         }
+    }
+
+    @Override
+    protected void loadObject(TiledMap map, MapObjects objects, Element element, float heightInPixels) {
+        if ("object".equals(element.getName()) && element.hasAttribute("gid")) {
+            int gid = (int) Long.parseLong(element.getAttribute("gid"));
+            int tileId = gid & TILE_ID_MASK;
+            if (map.getTileSets().getTile(tileId) == null) {
+                Gdx.app.log("MapLoader", "Skipping object with missing tile gid=" + tileId);
+                return;
+            }
+        }
+        super.loadObject(map, objects, element, heightInPixels);
     }
 }

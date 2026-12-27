@@ -23,6 +23,10 @@ public class Player implements SortedDrawable {
     }
 
     private static final float MOVE_SPEED = 100f;
+    private static final float RUN_SPEED = 150f;
+    private static final float MAX_STAMINA = 100f;
+    private static final float SPRINT_STAMINA_DRAIN = 25f;
+    private static final float STAMINA_REGEN = 20f;
     private static final float FRAME_DURATION = 0.11f;
     private static final float HORIZONTAL_FRAME_DURATION = 0.07f;
     private static final float PICK_DURATION = 0.25f;
@@ -48,8 +52,10 @@ public class Player implements SortedDrawable {
 
     private Direction facing = Direction.DOWN;
     private boolean moving;
+    private boolean sprintExhausted;
     private float stateTime;
     private float pickTimer;
+    private float stamina = MAX_STAMINA;
 
     public Player(float startX, float startY) {
         bounds = new Rectangle(startX, startY, HITBOX_WIDTH, HITBOX_HEIGHT);
@@ -196,29 +202,47 @@ public class Player implements SortedDrawable {
         if (Gdx.input.isKeyPressed(Input.Keys.W) || Gdx.input.isKeyPressed(Input.Keys.UP)) dy += 1f;
         if (Gdx.input.isKeyPressed(Input.Keys.S) || Gdx.input.isKeyPressed(Input.Keys.DOWN)) dy -= 1f;
 
-        update(delta, dx, dy, mapWidth, mapHeight, collisionChecker);
+        boolean running = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT)
+                || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT);
+        update(delta, dx, dy, mapWidth, mapHeight, collisionChecker, running);
     }
 
     public void update(float delta, float inputX, float inputY, GameMap map) {
+        update(delta, inputX, inputY, map, false);
+    }
+
+    public void update(float delta, float inputX, float inputY, GameMap map, boolean running) {
         update(delta, inputX, inputY, map.getWidth(), map.getHeight(),
-            bounds -> map.isBlocked(bounds.x, bounds.y, bounds.width, bounds.height));
+            bounds -> map.isBlocked(bounds.x, bounds.y, bounds.width, bounds.height), running);
     }
 
     private void update(float delta, float dx, float dy, float mapWidth, float mapHeight,
-                        CollisionChecker collisionChecker) {
+                        CollisionChecker collisionChecker, boolean running) {
         if (pickTimer > 0f) {
             pickTimer = Math.max(0f, pickTimer - delta);
             moving = false;
+            stamina = Math.min(MAX_STAMINA, stamina + STAMINA_REGEN * delta);
             return;
         }
 
         moving = dx != 0f || dy != 0f;
+        if (!running) sprintExhausted = false;
+        boolean sprintRequested = running && moving;
+        boolean sprinting = sprintRequested && !sprintExhausted && stamina > 0f;
+        if (sprinting) {
+            stamina = Math.max(0f, stamina - SPRINT_STAMINA_DRAIN * delta);
+            if (stamina == 0f) sprintExhausted = true;
+        } else {
+            stamina = Math.min(MAX_STAMINA, stamina + STAMINA_REGEN * delta);
+        }
+
         if (!moving) {
             stateTime = 0f;
             return;
         }
 
-        stateTime += delta;
+        float moveSpeed = sprinting ? RUN_SPEED : MOVE_SPEED;
+        stateTime += delta * moveSpeed / MOVE_SPEED;
         updateFacing(dx, dy);
 
         if (dx != 0f && dy != 0f) {
@@ -228,11 +252,11 @@ public class Player implements SortedDrawable {
         }
 
         float oldX = bounds.x;
-        bounds.x = MathUtils.clamp(oldX + dx * MOVE_SPEED * delta, 0f, mapWidth - bounds.width);
+        bounds.x = MathUtils.clamp(oldX + dx * moveSpeed * delta, 0f, mapWidth - bounds.width);
         if (collisionChecker.isBlocked(bounds)) bounds.x = oldX;
 
         float oldY = bounds.y;
-        bounds.y = MathUtils.clamp(oldY + dy * MOVE_SPEED * delta, 0f, mapHeight - bounds.height);
+        bounds.y = MathUtils.clamp(oldY + dy * moveSpeed * delta, 0f, mapHeight - bounds.height);
         if (collisionChecker.isBlocked(bounds)) bounds.y = oldY;
     }
 
@@ -270,6 +294,14 @@ public class Player implements SortedDrawable {
 
     public boolean isMoving() {
         return moving;
+    }
+
+    public float getStamina() {
+        return stamina;
+    }
+
+    public float getMaxStamina() {
+        return MAX_STAMINA;
     }
 
     /** World X of Thon Chey's shoulder bag based on his current facing direction. */

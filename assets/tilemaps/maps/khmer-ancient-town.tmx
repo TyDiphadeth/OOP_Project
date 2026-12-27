@@ -69,134 +69,16 @@
   </layer>
  </group>
  <group id="33" name="ground2">
-  <layer id="20" name="house ground" width="100" height="80">
-   <data encoding="base64" compression="zlib">
-   eJzt3N1twyAUhmGuPUVGySido1fdIfF9R8kojFJcl8oi5u8AATvvI6FKjXNE+GLXxrhKKXWf1MfnpNS2+Syvme21f4v3tDeGe81s951TaxHKpFceoc9Ys57UK/LY9s+pqeU9l6mdR84xQVqvRR6emrqs9/mWPtq+Wamfz1dvp5Yu6V+LPBJrivst5eujNI/bpK5uLfO7R+3+kYesZulnsrXMz0eopWR+C+RhalzdVvI9kjpCHi2+p63qlmqRR606tn/kUT6OVun5VY1ztDNgDI6v5nUHnqVcK5acfyJPyjm6b3vyqC8lA997yKM+yX5BHu3E8iidv0CenLke8oib12vQlLH7bynnTuQhIx3L0veTx755nft8mrcMNfI4h9zzYgAAAADAuNy5re0cV2w+7Dapr979PxvmS8ZCHmP5G9es+cieay0BlJkj5xm+e3Nowz7v4ordm0MbZv+4pNyTI49xtMhjOU6mXLuF1jOgnpJrB9RHHmNJ+bsVW19yX495Ty1w3Pt9fSbTJnL3I+ZK2mLuaizS+SvmrgAAAAAAAAAAAAAAAAAcxYj/F35EZpwurNkbB3mM4+6sO94+98L679dz13876411l069Md9zLeTRB/vHWMhjLJHnVXTv/r2b2DMrvfsHANYPeUy/zA==
-  </data>
-  </layer>
   <layer id="16" name="road" width="100" height="80">
    <data encoding="base64" compression="zlib">
-   eJztnEFuwyAQRb32KXyUHCXn6Mp3qLoI2aDuSa+Qo/QoxXKsEGoIYPAM5j9ppCqKzWReDQYSdx0AAAAAAACgRlTfSdl3Q0jo9w57tuk6Xs7H1xRB9Z1C9N3po++6kNDvvcec29OmDGnPRWi+iLzRuo+rjttK6NfHvdu8eXy43s89RODnXuLHUQP9+pgzF2Gcz9XmEZFGDfTfd+JcTlxyoQI+eAEfvODi46Lvb4VxjwsftDWQ1hwHPuhqYF8b8LF/DS7GWoHt4trYPa6JfK3DKXS9RSW6Uw4HuDZmpKMmAXPmYHdm6OPu7+biOa6NmJx0e6ftLeYh1UeptZBc/VRMDmJeA2XhSHpqU3p9quQ4sTU3h6NzmWyfhI7nyuMqNUqO2TFrZVsc5Q5zXG1pHLX/v1L8lI6WfNiY/YQw1pYpPcHHHDdjnNB9qqTa/4CP/z4o84APXj6+e6os6LHGj4HD/KNlH+p/3z1S5AEfTyR8sAI+eAEfvIAPXsAHL+CDB+qxtyZev280UuTSmg+1sq8pVr6/Dx/lMB2s1d6xtjpS5NqCDxn3+5XzY69sIMq1SR9L3ffcswzMtSkfVyZ1d3F0H9PYIV73pEfqnHwc3YfdV8EHLfDBC3vs4DpuLFj7lIdDPT4T5zHcxPQB6JHwAMBb0F8BAAAAgBvm/t8yv8r1rDQQT82/p/g84By9hA+V8XdpvljJu0g7Xzv61u39TiEy+pArjmsOivVjmfGZQYuPZY+xJK4a1k4JH6X3UI7mwKS0D+o+JzWogI82feSidP2ofMj5GURDjT5CXttyfgofU5tC118Y9/PCeN7Fu+PX7teXc8FHerup17/v2JI+SkOV79Zn2fienQAfPNhj/ChNbfn6gA9ewAcv4IMXofNzjtSQYywhPrhSS54x1OxjopY8Q6nZRy15xlDr+FFDjing/iqdP4CDJhs=
+   eJztnEFuwyAQRb32KXyULHuHqlLO0ZXvUHVRskHdk14hR+lRiuVYnVDjgg2ewfwnjVRFsZnMq42BhKYBAAAAAAAAlIhpG63bpgsJ+95uzzZ9x+vx+JIiqL5DqLY5vbZNExL2vbeYcy+0qUPa8xGaLyJt1O7jYuM6E/b1fu82rws+fO+XHirwc0/x5amBfb1PmYsi5/O1eUQ0qYH9+8acy0lKLlzAhyzgQxZSfHzY51tFnnHhg7cG2hnjwAdfDdxrAz72r8EHmStwXVwqe8al6Mc6nELnW8xKd8bjANfGiPbUJGDMHOyOhj3u9t9YPMW1EZOTbe+0vcU0rPWRay4k1X0qJgc1zoGKcKQXapN7fipnP7E1N4+jc55sfwntz82Cq7WRs8+OmSvb4ih10H61pn7U/f9a4yd31OTDhd4nFJlb5vQEH2NcST9h76maa/0DPv764MwDPmT5+Gy5suDH6T86CeOPmn2Yv/funiMP+PhFw4co4EMW8CEL+JAFfMgCPmRg7mtr6vH7Rj1HLrX5MDPrmmrm+/vwkQ/qYK72nrnVniPXGnzouN+vnO9rZR1TrlX6mOq+55plYK5V+bgIqbuPo/sY+g71uCbdc+e0xNF9uPcq+OAFPmTh9h1S+40JZ53ycJj7Z5Lch1OoD8CPhgcA/gX3KwAAAABIg67/TeOrVHulgXhK/j3FG8n5/SDPvTl8mIS/S1uKS9t8kzm3c6529nRt2/seQiX0QeeWnmw8Fx4vDNeeTrhn0ORjWmPMyVQz9xovnRw+cq+hvLaPPo5Ebh+h31uRFlzAR50+UpG7flw+9LgHUVeij5DXtpyfw8fQprL1V2R8rsh+F0vHvrXz+wNN54KP9e3GXv/Tejt9TnePzekjN1z5btnLxrd3joIPUezRf+SmtHyXgA9ZwIcs4EMWoeNziZSQYywhPqRSSp4xlOxjoJQ8QynZRyl5xlBq/1FCjmvA89V6fgCewCMn
   </data>
   </layer>
-  <objectgroup id="15" name="bridge">
-   <object id="1" gid="2821" x="1433.9" y="1919.46" width="192" height="479.409" rotation="5.93588"/>
-   <object id="4" gid="2821" x="32.1485" y="1874.21" width="136.402" height="431.21" rotation="5.93588"/>
-   <object id="3" gid="2824" x="234.667" y="2240.67" width="300" height="128"/>
-   <object id="2822" gid="2105" x="3007" y="28.5" width="20" height="12"/>
-   <object id="2823" gid="2105" x="3004.5" y="42" width="20" height="12"/>
-   <object id="2824" gid="2105" x="3003.5" y="34" width="20" height="12"/>
-   <object id="2825" gid="2105" x="3004.5" y="33.5" width="20" height="12"/>
-   <object id="2826" gid="2105" x="3004.5" y="38" width="20" height="12"/>
-   <object id="2827" gid="2105" x="3006" y="44" width="20" height="12"/>
-   <object id="2828" gid="2105" x="3006.5" y="48" width="20" height="12"/>
-   <object id="2829" gid="2105" x="3006.5" y="54" width="20" height="12"/>
-   <object id="2830" gid="2105" x="3006.5" y="58.5" width="20" height="12"/>
-   <object id="2831" gid="2105" x="3006.5" y="65.5" width="20" height="12"/>
-   <object id="2832" gid="2105" x="3006.5" y="70.5" width="20" height="12"/>
-   <object id="2833" gid="2105" x="3006.5" y="75.5" width="20" height="12"/>
-   <object id="2834" gid="2105" x="3005.5" y="70.5" width="20" height="12"/>
-   <object id="2835" gid="2105" x="3004.5" y="62.5" width="20" height="12"/>
-   <object id="2836" gid="2105" x="3004" y="54.5" width="20" height="12"/>
-   <object id="2837" gid="2105" x="3004" y="47.5" width="20" height="12"/>
-   <object id="2838" gid="2105" x="3004" y="35.5" width="20" height="12"/>
-   <object id="2839" gid="2105" x="3006" y="44" width="20" height="12"/>
-   <object id="2840" gid="2105" x="3007.5" y="50" width="20" height="12"/>
-   <object id="2841" gid="2105" x="3007.5" y="61" width="20" height="12"/>
-   <object id="2842" gid="2105" x="3009" y="72" width="20" height="12"/>
-   <object id="2843" gid="2105" x="3008" y="80" width="20" height="12"/>
-   <object id="2844" gid="2105" x="3009" y="90" width="20" height="12"/>
-   <object id="2845" gid="2105" x="3009" y="91" width="20" height="12"/>
-   <object id="2846" gid="2105" x="3009.5" y="92.5" width="20" height="12"/>
-   <object id="2847" gid="2105" x="3008.5" y="85.5" width="20" height="12"/>
-   <object id="2848" gid="2105" x="3012" y="106.5" width="20" height="12"/>
-   <object id="2849" gid="2105" x="3012" y="107.5" width="20" height="12"/>
-   <object id="2850" gid="2105" x="3011.5" y="110" width="20" height="12"/>
-   <object id="2851" gid="2105" x="3010.5" y="117.5" width="20" height="12"/>
-   <object id="2852" gid="2105" x="3006" y="105.5" width="20" height="12"/>
-   <object id="2853" gid="2105" x="3005" y="99.5" width="20" height="12"/>
-   <object id="2854" gid="2105" x="3008" y="117" width="20" height="12"/>
-   <object id="2855" gid="2105" x="3008" y="123" width="20" height="12"/>
-   <object id="2856" gid="2105" x="3008" y="125.5" width="20" height="12"/>
-   <object id="2857" gid="2105" x="3008" y="133" width="20" height="12"/>
-   <object id="2858" gid="2105" x="3008.5" y="141" width="20" height="12"/>
-   <object id="2859" gid="2105" x="3010" y="147" width="20" height="12"/>
-   <object id="2860" gid="2105" x="3010" y="159.5" width="20" height="12"/>
-   <object id="2861" gid="2105" x="3010" y="161.5" width="20" height="12"/>
-   <object id="2862" gid="2105" x="3007.5" y="151.5" width="20" height="12"/>
-   <object id="2863" gid="2105" x="3007.5" y="140.5" width="20" height="12"/>
-   <object id="2864" gid="2105" x="3007" y="137.5" width="20" height="12"/>
-   <object id="2865" gid="2105" x="3007" y="165" width="20" height="12"/>
-   <object id="2866" gid="2105" x="3008" y="173.5" width="20" height="12"/>
-   <object id="2867" gid="2105" x="3007.5" y="182" width="20" height="12"/>
-   <object id="2868" gid="2105" x="3007.5" y="192" width="20" height="12"/>
-   <object id="2869" gid="2105" x="3006.5" y="199.5" width="20" height="12"/>
-   <object id="2870" gid="2105" x="3005.5" y="209" width="20" height="12"/>
-   <object id="2871" gid="2105" x="3005" y="217" width="20" height="12"/>
-   <object id="2872" gid="2105" x="3005" y="218.5" width="20" height="12"/>
-   <object id="2873" gid="2105" x="3005.5" y="205.5" width="20" height="12"/>
-   <object id="2874" gid="2105" x="3005" y="193" width="20" height="12"/>
-   <object id="2875" gid="2105" x="3005" y="181" width="20" height="12"/>
-   <object id="2876" gid="2105" x="3006" y="171" width="20" height="12"/>
-   <object id="2877" gid="2105" x="3007.5" y="160" width="20" height="12"/>
-   <object id="2878" gid="2105" x="3007.5" y="133" width="20" height="12"/>
-   <object id="2879" gid="2105" x="3007" y="127" width="20" height="12"/>
-   <object id="2880" gid="2105" x="3006.5" y="116" width="20" height="12"/>
-   <object id="2881" gid="2105" x="3006.5" y="107.5" width="20" height="12"/>
-   <object id="2882" gid="2105" x="3013.5" y="199" width="20" height="12"/>
-   <object id="2883" gid="2105" x="3010" y="225.5" width="20" height="12"/>
-   <object id="2884" gid="2105" x="3010" y="231.5" width="20" height="12"/>
-   <object id="2885" gid="2105" x="3006.5" y="224.5" width="20" height="12"/>
-   <object id="2886" gid="2105" x="3005.5" y="224.5" width="20" height="12"/>
-   <object id="2887" gid="2105" x="2994.5" y="226.5" width="20" height="12"/>
-   <object id="2888" gid="2105" x="2986.5" y="227.5" width="20" height="12"/>
-   <object id="2889" gid="2105" x="2981" y="227.5" width="20" height="12"/>
-   <object id="2890" gid="2105" x="2978.5" y="227.5" width="20" height="12"/>
-   <object id="2891" gid="2105" x="2975" y="224.5" width="20" height="12"/>
-   <object id="2892" gid="2105" x="2982" y="230.5" width="20" height="12"/>
-   <object id="2893" gid="2105" x="2990.5" y="227.5" width="20" height="12"/>
-   <object id="2894" gid="2105" x="2992.5" y="228.5" width="20" height="12"/>
-   <object id="2895" gid="2105" x="2997" y="227.5" width="20" height="12"/>
-   <object id="2896" gid="2105" x="2997.5" y="225" width="20" height="12"/>
-   <object id="2897" gid="2105" x="2817" y="358" width="20" height="12"/>
-   <object id="2898" gid="2105" x="2831" y="357" width="20" height="12"/>
-   <object id="2899" gid="2105" x="2844.5" y="351.5" width="20" height="12"/>
-   <object id="2900" gid="2105" x="2812" y="355" width="20" height="12"/>
-   <object id="2901" gid="2105" x="2815.5" y="361.5" width="20" height="12"/>
-   <object id="2902" gid="2105" x="2840" y="358.5" width="20" height="12"/>
-   <object id="2903" gid="2105" x="2845" y="356" width="20" height="12"/>
-   <object id="2904" gid="2105" x="3004" y="351" width="20" height="12"/>
-   <object id="2905" gid="2105" x="3005" y="355.5" width="20" height="12"/>
-   <object id="2906" gid="2105" x="3005" y="361.5" width="20" height="12"/>
-   <object id="2907" gid="2105" x="3006" y="369.5" width="20" height="12"/>
-   <object id="2908" gid="2105" x="3006" y="373.5" width="20" height="12"/>
-   <object id="2909" gid="2105" x="3006" y="378.5" width="20" height="12"/>
-   <object id="2910" gid="2105" x="3006" y="389" width="20" height="12"/>
-   <object id="2911" gid="2105" x="3006" y="389" width="20" height="12"/>
-   <object id="2912" gid="2105" x="3004" y="394" width="20" height="12"/>
-   <object id="2913" gid="2105" x="2999.5" y="398.5" width="20" height="12"/>
-   <object id="2914" gid="2105" x="2992" y="400" width="20" height="12"/>
-   <object id="2915" gid="2105" x="2983.5" y="403.5" width="20" height="12"/>
-   <object id="2916" gid="2105" x="2981.5" y="400.5" width="20" height="12"/>
-   <object id="2917" gid="2105" x="2985" y="380.5" width="20" height="12"/>
-   <object id="2918" gid="2105" x="2996" y="360.5" width="20" height="12"/>
-   <object id="2919" gid="2105" x="2996" y="376.5" width="20" height="12"/>
-   <object id="2920" gid="2105" x="2996" y="381" width="20" height="12"/>
-   <object id="2921" gid="2105" x="2988.5" y="389" width="20" height="12"/>
-   <object id="2922" gid="2105" x="2986" y="385.5" width="20" height="12"/>
-   <object id="2923" gid="2105" x="2985" y="370" width="20" height="12"/>
-   <object id="2924" gid="2105" x="2985.5" y="361.5" width="20" height="12"/>
-   <object id="2925" gid="2105" x="2985.5" y="354.5" width="20" height="12"/>
-   <object id="2926" gid="2105" x="2985.5" y="354.5" width="20" height="12"/>
-   <object id="2927" gid="2105" x="2967" y="353.5" width="20" height="12"/>
-   <object id="2928" gid="2105" x="2943" y="355.5" width="20" height="12"/>
-   <object id="2929" gid="2105" x="2914.5" y="356" width="20" height="12"/>
-   <object id="2930" gid="2105" x="2891" y="355.5" width="20" height="12"/>
-   <object id="2931" gid="2105" x="2878" y="355" width="20" height="12"/>
-   <object id="2932" gid="2105" x="2867" y="355.5" width="20" height="12"/>
-   <object id="2933" gid="2105" x="2860" y="358" width="20" height="12"/>
-   <object id="2934" gid="2105" x="2927.5" y="356" width="20" height="12"/>
-  </objectgroup>
+  <layer id="20" name="house ground" width="100" height="80">
+   <data encoding="base64" compression="zlib">
+   eJzt3EFSgzAUxvGsOYVn0At0V7etHsClZ3DlHVr2HqVH4SgGWxwmJSR5SeSB/99MxhmLbwJfaUMIGmPMuTFvH40x4+bTv2a37/xb/E9Tx3Cq2e2+Umr15jJZKo+5fSxZT+ov8hj3z6nZyXsuUzqPlM8Eab0aeXhqdnm9T9f3cejbIHb/fPUmanU5/auRR2RNcb+lfH2U5nFqzM6tZX93Kd0/8pDVzN2noZb9eZlrMZmfZvKwNXZuy3kfSa0hjxrv01p1c9XIo1SdoX/kkX8cB7njqxJjtC3gGKxfyesO3Iu5VswZfyJNzBjdtz15lBeTge9vyKM8yXlBHvWE8sidv0CalLke8ghrr9egMcfut8WMnchDRnosc/+ePKa117nPu3nLuUYe25A6LgYAAAAA6OXObY3nuELzYafGfC7d/61hvkQX8tDldlyT5iOXXGsJIE8bGGf47s2hjuF5F1fo3hzqsOfHQ8w9OfLQo0Ye/edkzLXb3HoGlJNz7YDyyEOXmO+t0PqS8/Uz767NfO79vN6SaRWp5xFzJXUxd6WLdP6KuSsAAAAAAAAAgGavjTHHDbWXld9HPI7Wcu1Xvi9bMOTxaLN4Jo/FDXkcuB+qAnnoQh66kIcu5LEM33XG+21MRR66uHlo/L/wGtnj9CBZs7e/XV+47am5ZsH5ISPNw+fA94fY+FmY3vi5F+n6b/KQc9d/O+uNO0lN8pDzPddCHsvg/NCFPHQJPK/SSWqSh1zomRVJTfLQhTx0IQ+5bwSa95E=
+  </data>
+  </layer>
   <objectgroup id="32" name="grass0">
    <object id="4269" gid="2105" x="-1.33333" y="803.333" width="20" height="12"/>
    <object id="5664" gid="2105" x="2076" y="771.333" width="20" height="12"/>
@@ -992,14 +874,132 @@
   </objectgroup>
   <layer id="17" name="stone-fence" width="100" height="80">
    <data encoding="base64" compression="zlib">
-   eJzt0sEKgUEUBtDZ/3kBUawQxQpRrPBaHt23mZ2sJmWcU1+3ZnG7tzulAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC/bjS8fx8P5fnVQfholXssk1nuNU9a16p130UyzdyTzv7TMfsckm322yWta9W67z7ZZO51Z/d4ZJ97csl+16R1rVr3vSXnzH3q7B4AAAAAAAD8txcC/Cci
+   eJzt0TEKwkAQBdDtgyfQgFYKClpZRNDK03iJPbqzhO0tNoTE9+Az3fB3JyUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYOk23dwN+MWuS/kU2ce9DpHWs2q99xjpo3fpv43M9oGNfeJdl8g1cptgVq333sfe+byiWxTlHo/IM/KaYFat977H3nlY2T0AAAAAAAD4b19RESVX
   </data>
   </layer>
   <layer id="18" name="s-f" width="100" height="80">
    <data encoding="base64" compression="zlib">
-   eJzt0bENAjEQRNHLL4YGgAaABoAGgDag/5gl3eiEZE4jvSc5tebb0wQAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8JvNPE3bee0VfO3qH/Z1Dv5jsVe91XvQex3r3lOd88D/GLl/DSN7LnXvtc7Nfyw2sude9z7qPP3HYuk96fu79J70/V16T/r+Lr0nfX+X3pO+v0vvSd/fpfek7+/Se9L3d+k96fu79J70/V16T/r+Lr0nfX+X3pO+v0vvSd/fpfek7+/Se/69/wMhWCay
+   eJzt17ENwjAQQFHXSQ0NJbAAsACwQKBlBBiCURiVi1DqSJFiLtJ70rXOxb9yKQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA06zaUtbtv7fI79H8pmvKZ9OW9xzf2EaHXcxej1F9i94z7uo1030d4txjzGnGHnPuX1ONHuc49xJz1WNUjR5dnHuLuesxqkaPGpa+/0CPXPTIRY//G94cw/SW/D+9pe8/0CMXPXLRIxc9ctEjFz1y0SMXPXLRIxc9ctFjmi8TfDHK
   </data>
   </layer>
+  <objectgroup id="15" name="bridge" locked="1">
+   <object id="1" gid="2821" x="1433.9" y="1919.46" width="192" height="479.409" rotation="5.93588"/>
+   <object id="4" gid="2821" x="32.1485" y="1874.21" width="136.402" height="431.21" rotation="5.93588"/>
+   <object id="3" gid="2824" x="234.667" y="2244.67" width="300" height="128"/>
+   <object id="2822" gid="2105" x="3007" y="28.5" width="20" height="12"/>
+   <object id="2823" gid="2105" x="3004.5" y="42" width="20" height="12"/>
+   <object id="2824" gid="2105" x="3003.5" y="34" width="20" height="12"/>
+   <object id="2825" gid="2105" x="3004.5" y="33.5" width="20" height="12"/>
+   <object id="2826" gid="2105" x="3004.5" y="38" width="20" height="12"/>
+   <object id="2827" gid="2105" x="3006" y="44" width="20" height="12"/>
+   <object id="2828" gid="2105" x="3006.5" y="48" width="20" height="12"/>
+   <object id="2829" gid="2105" x="3006.5" y="54" width="20" height="12"/>
+   <object id="2830" gid="2105" x="3006.5" y="58.5" width="20" height="12"/>
+   <object id="2831" gid="2105" x="3006.5" y="65.5" width="20" height="12"/>
+   <object id="2832" gid="2105" x="3006.5" y="70.5" width="20" height="12"/>
+   <object id="2833" gid="2105" x="3006.5" y="75.5" width="20" height="12"/>
+   <object id="2834" gid="2105" x="3005.5" y="70.5" width="20" height="12"/>
+   <object id="2835" gid="2105" x="3004.5" y="62.5" width="20" height="12"/>
+   <object id="2836" gid="2105" x="3004" y="54.5" width="20" height="12"/>
+   <object id="2837" gid="2105" x="3004" y="47.5" width="20" height="12"/>
+   <object id="2838" gid="2105" x="3004" y="35.5" width="20" height="12"/>
+   <object id="2839" gid="2105" x="3006" y="44" width="20" height="12"/>
+   <object id="2840" gid="2105" x="3007.5" y="50" width="20" height="12"/>
+   <object id="2841" gid="2105" x="3007.5" y="61" width="20" height="12"/>
+   <object id="2842" gid="2105" x="3009" y="72" width="20" height="12"/>
+   <object id="2843" gid="2105" x="3008" y="80" width="20" height="12"/>
+   <object id="2844" gid="2105" x="3009" y="90" width="20" height="12"/>
+   <object id="2845" gid="2105" x="3009" y="91" width="20" height="12"/>
+   <object id="2846" gid="2105" x="3009.5" y="92.5" width="20" height="12"/>
+   <object id="2847" gid="2105" x="3008.5" y="85.5" width="20" height="12"/>
+   <object id="2848" gid="2105" x="3012" y="106.5" width="20" height="12"/>
+   <object id="2849" gid="2105" x="3012" y="107.5" width="20" height="12"/>
+   <object id="2850" gid="2105" x="3011.5" y="110" width="20" height="12"/>
+   <object id="2851" gid="2105" x="3010.5" y="117.5" width="20" height="12"/>
+   <object id="2852" gid="2105" x="3006" y="105.5" width="20" height="12"/>
+   <object id="2853" gid="2105" x="3005" y="99.5" width="20" height="12"/>
+   <object id="2854" gid="2105" x="3008" y="117" width="20" height="12"/>
+   <object id="2855" gid="2105" x="3008" y="123" width="20" height="12"/>
+   <object id="2856" gid="2105" x="3008" y="125.5" width="20" height="12"/>
+   <object id="2857" gid="2105" x="3008" y="133" width="20" height="12"/>
+   <object id="2858" gid="2105" x="3008.5" y="141" width="20" height="12"/>
+   <object id="2859" gid="2105" x="3010" y="147" width="20" height="12"/>
+   <object id="2860" gid="2105" x="3010" y="159.5" width="20" height="12"/>
+   <object id="2861" gid="2105" x="3010" y="161.5" width="20" height="12"/>
+   <object id="2862" gid="2105" x="3007.5" y="151.5" width="20" height="12"/>
+   <object id="2863" gid="2105" x="3007.5" y="140.5" width="20" height="12"/>
+   <object id="2864" gid="2105" x="3007" y="137.5" width="20" height="12"/>
+   <object id="2865" gid="2105" x="3007" y="165" width="20" height="12"/>
+   <object id="2866" gid="2105" x="3008" y="173.5" width="20" height="12"/>
+   <object id="2867" gid="2105" x="3007.5" y="182" width="20" height="12"/>
+   <object id="2868" gid="2105" x="3007.5" y="192" width="20" height="12"/>
+   <object id="2869" gid="2105" x="3006.5" y="199.5" width="20" height="12"/>
+   <object id="2870" gid="2105" x="3005.5" y="209" width="20" height="12"/>
+   <object id="2871" gid="2105" x="3005" y="217" width="20" height="12"/>
+   <object id="2872" gid="2105" x="3005" y="218.5" width="20" height="12"/>
+   <object id="2873" gid="2105" x="3005.5" y="205.5" width="20" height="12"/>
+   <object id="2874" gid="2105" x="3005" y="193" width="20" height="12"/>
+   <object id="2875" gid="2105" x="3005" y="181" width="20" height="12"/>
+   <object id="2876" gid="2105" x="3006" y="171" width="20" height="12"/>
+   <object id="2877" gid="2105" x="3007.5" y="160" width="20" height="12"/>
+   <object id="2878" gid="2105" x="3007.5" y="133" width="20" height="12"/>
+   <object id="2879" gid="2105" x="3007" y="127" width="20" height="12"/>
+   <object id="2880" gid="2105" x="3006.5" y="116" width="20" height="12"/>
+   <object id="2881" gid="2105" x="3006.5" y="107.5" width="20" height="12"/>
+   <object id="2882" gid="2105" x="3013.5" y="199" width="20" height="12"/>
+   <object id="2883" gid="2105" x="3010" y="225.5" width="20" height="12"/>
+   <object id="2884" gid="2105" x="3010" y="231.5" width="20" height="12"/>
+   <object id="2885" gid="2105" x="3006.5" y="224.5" width="20" height="12"/>
+   <object id="2886" gid="2105" x="3005.5" y="224.5" width="20" height="12"/>
+   <object id="2887" gid="2105" x="2994.5" y="226.5" width="20" height="12"/>
+   <object id="2888" gid="2105" x="2986.5" y="227.5" width="20" height="12"/>
+   <object id="2889" gid="2105" x="2981" y="227.5" width="20" height="12"/>
+   <object id="2890" gid="2105" x="2978.5" y="227.5" width="20" height="12"/>
+   <object id="2891" gid="2105" x="2975" y="224.5" width="20" height="12"/>
+   <object id="2892" gid="2105" x="2982" y="230.5" width="20" height="12"/>
+   <object id="2893" gid="2105" x="2990.5" y="227.5" width="20" height="12"/>
+   <object id="2894" gid="2105" x="2992.5" y="228.5" width="20" height="12"/>
+   <object id="2895" gid="2105" x="2997" y="227.5" width="20" height="12"/>
+   <object id="2896" gid="2105" x="2997.5" y="225" width="20" height="12"/>
+   <object id="2897" gid="2105" x="2817" y="358" width="20" height="12"/>
+   <object id="2898" gid="2105" x="2831" y="357" width="20" height="12"/>
+   <object id="2899" gid="2105" x="2844.5" y="351.5" width="20" height="12"/>
+   <object id="2900" gid="2105" x="2812" y="355" width="20" height="12"/>
+   <object id="2901" gid="2105" x="2815.5" y="361.5" width="20" height="12"/>
+   <object id="2902" gid="2105" x="2840" y="358.5" width="20" height="12"/>
+   <object id="2903" gid="2105" x="2845" y="356" width="20" height="12"/>
+   <object id="2904" gid="2105" x="3004" y="351" width="20" height="12"/>
+   <object id="2905" gid="2105" x="3005" y="355.5" width="20" height="12"/>
+   <object id="2906" gid="2105" x="3005" y="361.5" width="20" height="12"/>
+   <object id="2907" gid="2105" x="3006" y="369.5" width="20" height="12"/>
+   <object id="2908" gid="2105" x="3006" y="373.5" width="20" height="12"/>
+   <object id="2909" gid="2105" x="3006" y="378.5" width="20" height="12"/>
+   <object id="2910" gid="2105" x="3006" y="389" width="20" height="12"/>
+   <object id="2911" gid="2105" x="3006" y="389" width="20" height="12"/>
+   <object id="2912" gid="2105" x="3004" y="394" width="20" height="12"/>
+   <object id="2913" gid="2105" x="2999.5" y="398.5" width="20" height="12"/>
+   <object id="2914" gid="2105" x="2992" y="400" width="20" height="12"/>
+   <object id="2915" gid="2105" x="2983.5" y="403.5" width="20" height="12"/>
+   <object id="2916" gid="2105" x="2981.5" y="400.5" width="20" height="12"/>
+   <object id="2917" gid="2105" x="2985" y="380.5" width="20" height="12"/>
+   <object id="2918" gid="2105" x="2996" y="360.5" width="20" height="12"/>
+   <object id="2919" gid="2105" x="2996" y="376.5" width="20" height="12"/>
+   <object id="2920" gid="2105" x="2996" y="381" width="20" height="12"/>
+   <object id="2921" gid="2105" x="2988.5" y="389" width="20" height="12"/>
+   <object id="2922" gid="2105" x="2986" y="385.5" width="20" height="12"/>
+   <object id="2923" gid="2105" x="2985" y="370" width="20" height="12"/>
+   <object id="2924" gid="2105" x="2985.5" y="361.5" width="20" height="12"/>
+   <object id="2925" gid="2105" x="2985.5" y="354.5" width="20" height="12"/>
+   <object id="2926" gid="2105" x="2985.5" y="354.5" width="20" height="12"/>
+   <object id="2927" gid="2105" x="2967" y="353.5" width="20" height="12"/>
+   <object id="2928" gid="2105" x="2943" y="355.5" width="20" height="12"/>
+   <object id="2929" gid="2105" x="2914.5" y="356" width="20" height="12"/>
+   <object id="2930" gid="2105" x="2891" y="355.5" width="20" height="12"/>
+   <object id="2931" gid="2105" x="2878" y="355" width="20" height="12"/>
+   <object id="2932" gid="2105" x="2867" y="355.5" width="20" height="12"/>
+   <object id="2933" gid="2105" x="2860" y="358" width="20" height="12"/>
+   <object id="2934" gid="2105" x="2927.5" y="356" width="20" height="12"/>
+  </objectgroup>
  </group>
  <group id="22" name="fence" locked="1">
   <layer id="21" name="bamboo fence" width="100" height="80">
@@ -6114,7 +6114,7 @@
    <object id="7398" gid="3080" x="2387.17" y="503.5" width="118" height="162"/>
    <object id="7399" gid="3080" x="2058.17" y="618.167" width="118" height="162"/>
    <object id="7400" gid="3074" x="2290.5" y="453.833" width="110" height="145"/>
-   <object id="7401" gid="3080" x="2214.17" y="595.833" height="60.6667"/>
+   <object id="7401" gid="3080" x="2214.17" y="595.833" width="615" height="60.6667"/>
    <object id="7402" gid="3080" x="2240.5" y="604.167" width="118" height="162"/>
    <object id="7403" gid="3080" x="2271.42" y="599.25" width="118" height="162"/>
    <object id="7404" gid="3074" x="2148.5" y="451.167" width="110" height="145"/>

@@ -14,7 +14,7 @@
  <tileset firstgid="2963" source="../tilesets/house.tsx"/>
  <tileset firstgid="3003" source="../tilesets/bamboo.tsx"/>
  <tileset firstgid="3053" source="../tilesets/tree2.tsx"/>
- <group id="10" name="water" locked="1">
+ <group id="10" name="water">
   <layer id="1" name="ground" width="100" height="80">
    <data encoding="base64" compression="zlib">
    eJztwwENAAAMw6Bamn9zvxBIWDVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVXVf30X+4w=
@@ -68,7 +68,7 @@
   </data>
   </layer>
  </group>
- <group id="33" name="ground2" locked="1">
+ <group id="33" name="ground2">
   <layer id="16" name="road" width="100" height="80" locked="1">
    <data encoding="base64" compression="zlib">
    eJztnEFuwyAQRb32KXyULHuHqlLO0ZXvUHVRskHdk14hR+lRiuVYnVDjgg2ewfwnjVRFsZnMq42BhKYBAAAAAAAAlIhpG63bpgsJ+95uzzZ9x+vx+JIiqL5DqLY5vbZNExL2vbeYcy+0qUPa8xGaLyJt1O7jYuM6E/b1fu82rws+fO+XHirwc0/x5amBfb1PmYsi5/O1eUQ0qYH9+8acy0lKLlzAhyzgQxZSfHzY51tFnnHhg7cG2hnjwAdfDdxrAz72r8EHmStwXVwqe8al6Mc6nELnW8xKd8bjANfGiPbUJGDMHOyOhj3u9t9YPMW1EZOTbe+0vcU0rPWRay4k1X0qJgc1zoGKcKQXapN7fipnP7E1N4+jc55sfwntz82Cq7WRs8+OmSvb4ih10H61pn7U/f9a4yd31OTDhd4nFJlb5vQEH2NcST9h76maa/0DPv764MwDPmT5+Gy5suDH6T86CeOPmn2Yv/funiMP+PhFw4co4EMW8CEL+JAFfMgCPmRg7mtr6vH7Rj1HLrX5MDPrmmrm+/vwkQ/qYK72nrnVniPXGnzouN+vnO9rZR1TrlX6mOq+55plYK5V+bgIqbuPo/sY+g71uCbdc+e0xNF9uPcq+OAFPmTh9h1S+40JZ53ycJj7Z5Lch1OoD8CPhgcA/gX3KwAAAABIg67/TeOrVHulgXhK/j3FG8n5/SDPvTl8mIS/S1uKS9t8kzm3c6529nRt2/seQiX0QeeWnmw8Fx4vDNeeTrhn0ORjWmPMyVQz9xovnRw+cq+hvLaPPo5Ebh+h31uRFlzAR50+UpG7flw+9LgHUVeij5DXtpyfw8fQprL1V2R8rsh+F0vHvrXz+wNN54KP9e3GXv/Tejt9TnePzekjN1z5btnLxrd3joIPUezRf+SmtHyXgA9ZwIcs4EMWoeNziZSQYywhPqRSSp4xlOxjoJQ8QynZRyl5xlBq/1FCjmvA89V6fgCewCMn
@@ -877,9 +877,9 @@
    eJzt0TEKwkAQBdDtgyfQgFYKClpZRNDK03iJPbqzhO0tNoTE9+Az3fB3JyUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYOk23dwN+MWuS/kU2ce9DpHWs2q99xjpo3fpv43M9oGNfeJdl8g1cptgVq333sfe+byiWxTlHo/IM/KaYFat977H3nlY2T0AAAAAAAD4b19RESVX
   </data>
   </layer>
-  <layer id="18" name="s-f" width="100" height="80" locked="1">
+  <layer id="18" name="s-f" width="100" height="80">
    <data encoding="base64" compression="zlib">
-   eJzt17ENwjAQQFHXSQ0NJbAAsACwQKBlBBiCURiVi1DqSJFiLtJ70rXOxb9yKQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA06zaUtbtv7fI79H8pmvKZ9OW9xzf2EaHXcxej1F9i94z7uo1030d4txjzGnGHnPuX1ONHuc49xJz1WNUjR5dnHuLuesxqkaPGpa+/0CPXPTIRY//G94cw/SW/D+9pe8/0CMXPXLRIxc9ctEjFz1y0SMXPXLRIxc9ctFjmi8TfDHK
+   eJzt17ENwjAQQFHXSQ0NJbAAsACwAKFlBBiCURgVR8h1pEg2F+k96VrnnF85JQAAAAAAAAAAAAAAAAAAAAAAAAAAAACAeVZ9Suv+31vE9+h+M3Tps+nTu8Y3trnDLs9ej0lji+JV6X8d8rnHPKeKPZ59vf1bKj1q3uecz73kueoxqUWPWz53yHPXY1KLHi0sff9Cj1j0iEWP/ytvjjKjJd9ntPT9Cz1i0SMWPWLRIxY9YtEjFj1i0SMWPWLRIxY95vkCrrUxVQ==
   </data>
   </layer>
   <objectgroup id="15" name="bridge" locked="1">

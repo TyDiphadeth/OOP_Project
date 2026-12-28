@@ -212,7 +212,7 @@ public class MluSlaScreen extends BaseGameScreen {
         endingStarted = true;
         game.switchScreen(new CutsceneScreen(
                 () -> game.switchScreen(new MluSlaScreen(game,true)))
-                .addSlide("cutscene/blackscreen.png",
+                .addSlide("cutscene/lost.png",
                         "Thon Chey lost the route and could not find his way home."));
     }
 

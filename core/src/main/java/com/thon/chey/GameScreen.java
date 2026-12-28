@@ -138,7 +138,10 @@ public class GameScreen implements Screen {
                 if (Gdx.input.isKeyPressed(Input.Keys.RIGHT) || Gdx.input.isKeyPressed(Input.Keys.D)) moveX += 1f;
                 if (Gdx.input.isKeyPressed(Input.Keys.UP) || Gdx.input.isKeyPressed(Input.Keys.W)) moveY += 1f;
                 if (Gdx.input.isKeyPressed(Input.Keys.DOWN) || Gdx.input.isKeyPressed(Input.Keys.S)) moveY -= 1f;
-                player.update(delta, moveX, moveY, map);
+                boolean running = continuationMap
+                        && (Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT)
+                        || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT));
+                player.update(delta, moveX, moveY, map, running);
             } else {
                 player.update(0f, 0f, 0f, map);
             }
@@ -329,7 +332,44 @@ public class GameScreen implements Screen {
             game.batch.end();
         }
 
+        if (continuationMap) drawStaminaBar();
         if (dialogueActive) drawDialogue();
+    }
+
+    private void drawStaminaBar() {
+        float screenWidth = Gdx.graphics.getWidth();
+        float screenHeight = Gdx.graphics.getHeight();
+        float x = 24f;
+        float y = screenHeight - 40f;
+        float width = Math.max(1f, Math.min(220f, screenWidth - x * 2f));
+        float height = 14f;
+        float staminaRatio = player.getStamina() / player.getMaxStamina();
+
+        uiProjection.setToOrtho2D(0f, 0f, screenWidth, screenHeight);
+        dialogueShapes.setProjectionMatrix(uiProjection);
+        Gdx.gl.glEnable(GL20.GL_BLEND);
+        dialogueShapes.begin(ShapeRenderer.ShapeType.Filled);
+        dialogueShapes.setColor(0f, 0f, 0f, 0.75f);
+        dialogueShapes.rect(x, y, width, height);
+        if (staminaRatio < 0.25f) {
+            dialogueShapes.setColor(0.9f, 0.2f, 0.15f, 1f);
+        } else if (staminaRatio < 0.55f) {
+            dialogueShapes.setColor(0.95f, 0.7f, 0.15f, 1f);
+        } else {
+            dialogueShapes.setColor(0.25f, 0.8f, 0.3f, 1f);
+        }
+        dialogueShapes.rect(x, y, width * staminaRatio, height);
+        dialogueShapes.end();
+        dialogueShapes.begin(ShapeRenderer.ShapeType.Line);
+        dialogueShapes.setColor(Color.WHITE);
+        dialogueShapes.rect(x, y, width, height);
+        dialogueShapes.end();
+        Gdx.gl.glDisable(GL20.GL_BLEND);
+
+        game.batch.setProjectionMatrix(uiProjection);
+        game.batch.begin();
+        textFont.draw(game.batch, "Stamina", x, y + height + 17f);
+        game.batch.end();
     }
 
     private void drawDialogue() {

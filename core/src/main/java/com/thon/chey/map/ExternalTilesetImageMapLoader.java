@@ -1,4 +1,4 @@
-package com.thon.chey;
+package com.thon.chey.map;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;

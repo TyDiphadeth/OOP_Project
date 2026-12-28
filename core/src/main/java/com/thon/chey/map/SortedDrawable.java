@@ -1,4 +1,4 @@
-package com.thon.chey;
+package com.thon.chey.map;
 
 import com.badlogic.gdx.graphics.g2d.Batch;
 

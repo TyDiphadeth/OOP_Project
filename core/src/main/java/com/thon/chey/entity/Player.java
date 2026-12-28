@@ -1,6 +1,8 @@
-package com.thon.chey;
+package com.thon.chey.entity;
 
 import com.badlogic.gdx.Gdx;
+import com.thon.chey.map.GameMap;
+import com.thon.chey.map.SortedDrawable;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
@@ -15,7 +17,7 @@ import com.badlogic.gdx.utils.Array;
 public class Player implements SortedDrawable {
 
     public enum Direction {
-        DOWN, UP, LEFT, RIGHT
+        DOWN, UP, LEFT, RIGHT  
     }
 
     public interface CollisionChecker {

@@ -1,6 +1,9 @@
-package com.thon.chey;
+package com.thon.chey.map.mlusla;
 
 import com.badlogic.gdx.Gdx;
+import com.thon.chey.entity.Player;
+import com.thon.chey.map.GameMap;
+import com.thon.chey.map.SortedDrawable;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;

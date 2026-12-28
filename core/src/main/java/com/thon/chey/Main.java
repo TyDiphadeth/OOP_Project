@@ -3,6 +3,7 @@ package com.thon.chey;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.thon.chey.screen.MainMenuScreen;
 
 /** Starts the game and manages screen changes. */
 public class Main extends Game {

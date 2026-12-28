@@ -1,6 +1,7 @@
-package com.thon.chey;
+package com.thon.chey.map.mlusla;
 
 import com.badlogic.gdx.graphics.g2d.Animation;
+import com.thon.chey.map.SortedDrawable;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;

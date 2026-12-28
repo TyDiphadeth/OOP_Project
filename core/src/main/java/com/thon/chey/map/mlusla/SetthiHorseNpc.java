@@ -1,6 +1,7 @@
-package com.thon.chey;
+package com.thon.chey.map.mlusla;
 
 import com.badlogic.gdx.Gdx;
+import com.thon.chey.map.SortedDrawable;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.Batch;
@@ -149,6 +150,13 @@ public class SetthiHorseNpc implements SortedDrawable, Disposable {
             case FINISHED:
                 break;
         }
+    }
+    /// skip intro for thon chey lost the route
+    public void jumpToFork() {
+        x = STOP_X;
+        y = STOP_Y;
+        passedHalfway = true;
+        enterState(State.IDLE);
     }
 
     private void updateRunToFork(float delta) {

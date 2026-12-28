@@ -231,18 +231,19 @@ public class MluSlaScreen extends BaseGameScreen {
             ending.addSlide("cutscene/scene1/bothitems/p1.jpg", "Setthi arrives at the meeting place.")
                     .addSlide("cutscene/scene1/bothitems/p1.jpg", "Setthi sits with the ministers and says, \"Last time, I came with empty hands. This time, I won't disappoint you.\"")
                     .addSlide("cutscene/scene1/bothitems/p2.jpg", "Setthi calls Thon Chey to bring his Mlu-Sla bag.")
-                    .addSlide("cutscene/scene1/bothitems/p3.jpg", "The bag is opened. Horse poop is mixed in with the Mlu-Sla.")
+                    .addSlide("cutscene/scene1/bothitems/pomlu.jpg", "The bag is opened. Horse poop is mixed in with the Mlu-Sla.")
                     .addSlide("cutscene/scene1/bothitems/p4.jpg", "Setthi is embarrassed in front of the other ministers.");
         } else if (collectedMluSla) {
             ending.addSlide("cutscene/blackscreen.png", "Setthi arrives at the meeting place.")
-                    .addSlide("cutscene/blackscreen.png", "Setthi sits with the ministers and says, \"Last time, I came with empty hands. This time, I won't disappoint you.\"")
-                    .addSlide("cutscene/blackscreen.png", "Setthi calls Thon Chey to bring his Mlu-Sla bag.")
-                    .addSlide("cutscene/blackscreen.png", "The bag contains only Mlu-Sla. There is no horse poop.")
-                    .addSlide("cutscene/blackscreen.png", "Setthi praises Thon Chey: \"Good kid! Next time, follow me here again.\"")
-                    .addSlide("cutscene/blackscreen.png", "Thon Chey stayed as the servant forever...");
+                    .addSlide("cutscene/scene1/bothitems/p1.jpg", "Setthi sits with the ministers and says, \"Last time, I came with empty hands. This time, I won't disappoint you.\"")
+                    .addSlide("cutscene/scene1/bothitems/p2.jpg", "Setthi calls Thon Chey to bring his Mlu-Sla bag.")
+                    .addSlide("cutscene/scene1/bothitems/mlu.jpg", "The bag contains only Mlu-Sla. There is no horse poop.")
+                    .addSlide("cutscene/scene1/bothitems/happysethe.jpg", "Setthi praises Thon Chey: \"Good kid! Next time, follow me here again.\"")
+                    .addSlide("cutscene/scene1/bothitems/9.jpg", "Thon Chey stayed as the servant forever...")
+                    .addSlide("cutscene/scene1/bothitems/end1.png", "Ending: NEUTRAL END");
         } else if (collectedPoop) {
-            ending.addSlide("cutscene/blackscreen.png", "Setthi arrives at the meeting place and asks Thon Chey for the bag.")
-                    .addSlide("cutscene/blackscreen.png", "The bag contains only horse poop. There is no Mlu-Sla.")
+            ending.addSlide("cutscene/scene1/bothitems/p1.jpg", "Setthi arrives at the meeting place and asks Thon Chey for the bag.")
+                    .addSlide("cutscene/scene1/bothitems/po.jpg", "The bag contains only horse poop. There is no Mlu-Sla.")
                     .addSlide("cutscene/blackscreen.png", "Setthi blames Thon Chey for the empty-handed meeting.");
         } else {
             ending.addSlide("cutscene/blackscreen.png", "Setthi reaches the meeting place, but Thon Chey has brought nothing.")

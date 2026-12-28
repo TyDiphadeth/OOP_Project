@@ -278,6 +278,13 @@ public class MainMenuScreen implements Screen {
                  "When she got up in the morning, she walked toward a fortune-teller's house, but he was not at home; so the woman told the fortune-teller's wife about her dream. ...")
                 .addSlide("cutscene/3.jpg", "The fortune-teller’s wife thought that the woman would have a baby boy, and the child would become a dignitary...")
                 .addSlide("cutscene/4.jpg", "Instead of telling the woman the truth, she told her that the baby boy would become a servant.")
+                .addSlide("cutscene/blackscreen.png", "One day, while the official's wife was weaving in the house, a shuttle dropped on the ground, and she called to THUN CHEY,")
+                .addSlide("cutscene/kid.jpg", "'HEY! Pick the shuttle for me.'")
+                .addSlide("cutscene/kidchey.jpg", "'If I pick it for you, what will you give me?'")
+                .addSlide("cutscene/dem.jpg", "'I will give you pounded rice,'")
+                .addSlide("cutscene/demo.jpg", "THUN CHEY picked the shuttle for her, and he waited for pounded rice from the official's wife")
+                .addSlide("cutscene/rice.jpg", "The official poured pounded rice into a flatten basket, spreading it as big as can be seen")
+                .addSlide("cutscene/blackscreen.png", "When Thon Chey poured the pounded rice into his bag, he was upset that it was not in fact, a pound of rice. 'I am tricked by the official. I will outwit him to my heart's content.' Chey said to himself.")
         );
         return;
     }

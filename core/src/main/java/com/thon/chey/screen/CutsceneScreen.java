@@ -32,7 +32,7 @@ public class CutsceneScreen implements Screen {
     // ======================= Speed =======================
     private static final float SECONDS_PER_CHAR = 0.035f;   // typing speed (lower = faster)
     private static final String FONT_FILE = "fonts/button.ttf";
-    private static final int FONT_SIZE = 26;
+    private static final int FONT_SIZE = 40;
     // =====================================================================
 
     private final Runnable onFinish;
